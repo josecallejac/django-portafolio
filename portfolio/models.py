@@ -31,4 +31,4 @@ class Project(models.Model):
 
     @property
     def technology_list(self) -> list[str]:
-        return [tech.strip() for tech in self.technologies.split(",") if tech.strip()]
+        return [tech.strip() for tech in (self.technologies or "").split(",") if tech.strip()]
