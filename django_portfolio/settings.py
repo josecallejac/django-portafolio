@@ -44,13 +44,22 @@ else:
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
+def _env_truthy(value: str | None) -> bool:
+    if value is None:
+        return False
+    return value.strip().lower() in {"1", "true", "t", "yes", "y", "on"}
+
+
+_is_production = _django_env in {"prod", "production"}
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-zbkvl^otc*ui_pa6oia*8uc8(9+6nmxt6ujb)o8+1cb%-*_zbu'
+SECRET_KEY = os.getenv(
+    "SECRET_KEY",
+    'django-insecure-zbkvl^otc*ui_pa6oia*8uc8(9+6nmxt6ujb)o8+1cb%-*_zbu',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
+DEBUG = _env_truthy(os.getenv("DEBUG", "0" if _is_production else "1"))
 
 
 # Application definition
@@ -106,12 +115,6 @@ WSGI_APPLICATION = 'django_portfolio.wsgi.application'
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 DATABASE_SSL_REQUIRE = os.getenv("DATABASE_SSL_REQUIRE")
-
-
-def _env_truthy(value: str | None) -> bool:
-    if value is None:
-        return False
-    return value.strip().lower() in {"1", "true", "t", "yes", "y", "on"}
 
 
 def _is_local_database(url: str) -> bool:
@@ -180,7 +183,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es'
 
 TIME_ZONE = 'UTC'
 
@@ -212,6 +215,26 @@ CACHES = {
     }
 }
 
-ALLOWED_HOSTS = ['localhost', 'web-production-fbc1.up.railway.app','josecalleja.lat', 'www.josecalleja.lat' ]
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'web-production-fbc1.up.railway.app', 'josecalleja.dev', 'www.josecalleja.dev']
 
-CSRF_TRUSTED_ORIGINS = ['http://*', 'https://web-production-fbc1.up.railway.app','https://josecalleja.lat', 'https://www.josecalleja.lat']
+CSRF_TRUSTED_ORIGINS = [
+    'https://web-production-fbc1.up.railway.app',
+    'https://josecalleja.dev',
+    'https://www.josecalleja.dev',
+]
+
+# Email (formulario de contacto).
+# En local se imprime en consola; en producción configurar SMTP por env vars.
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend"
+    if _is_production
+    else "django.core.mail.backends.console.EmailBackend",
+)
+EMAIL_HOST = os.getenv("EMAIL_HOST", "")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = _env_truthy(os.getenv("EMAIL_USE_TLS", "1"))
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "no-reply@josecalleja.dev")
+CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "info@josecalleja.dev")

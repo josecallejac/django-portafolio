@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | José Calleja{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 900px;">
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'home' %}#proyectos">Proyectos</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
+      </ol>
+    </nav>
+
+    <div class="card border rounded-4 overflow-hidden surface-card">
+      <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}"
+        style="max-height: 420px; object-fit: cover;">
+
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <h1 class="h2 fw-bold mb-0">{{ project.title }}</h1>
+          <small class="text-secondary">{{ project.date|date:'F Y' }}</small>
+        </div>
+
+        {% if project.technology_list %}
+        <div class="exp-tags mb-4">
+          {% for tech in project.technology_list %}<span>{{ tech }}</span>{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="content-prose mb-4">
+          {% if project.long_description %}
+          {{ project.long_description|safe }}
+          {% else %}
+          <p>{{ project.description }}</p>
+          {% endif %}
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          {% if project.url %}
+          <a href="{{ project.url }}" class="btn btn-primary" target="_blank" rel="noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square me-2"></i> Ver online
+          </a>
+          {% endif %}
+          {% if project.repo_url %}
+          <a href="{{ project.repo_url }}" class="btn btn-outline-primary" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-github me-2"></i> Código
+          </a>
+          {% endif %}
+          <a href="{% url 'home' %}#proyectos" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-arrow-left me-2"></i> Volver
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

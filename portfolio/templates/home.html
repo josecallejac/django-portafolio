@@ -10,48 +10,51 @@
 <section id="inicio" class="hero-section">
   <div class="container section">
     <div class="row align-items-center g-5">
-      <div class="col-lg-7">
-        <div class="hero-card p-4 p-md-5">
-          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-            <span class="badge text-bg-success">Disponible para trabajar</span>
-            <span class="text-white opacity-75 small">Desarrollador Web</span>
-          </div>
+      <div class="col-lg-7 reveal">
+        <p class="hero-eyebrow mb-3">
+          <span class="status-dot" aria-hidden="true"></span> Disponible para trabajar
+        </p>
 
-          <h1 class="display-5 fw-bold mb-3">
-            Hola, soy <span class="text-warning">José Calleja</span>
-          </h1>
+        <h1 class="hero-title mb-3">
+          Hola, soy<br>José Calleja<span class="text-primary">.</span>
+        </h1>
 
-          <p class="lead mb-4 text-white opacity-75">
-            Más de 4 años en el rubro. Apasionado por crear soluciones tecnológicas con impacto e innovación.
-          </p>
+        <p class="hero-role mb-4" aria-label="Desarrollador Web">
+          <span id="typed-role"
+            data-roles='["Desarrollador Web", "Frontend Developer", "Backend Developer"]'></span><span
+            class="typing-cursor" aria-hidden="true"></span>
+        </p>
 
-          <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-primary btn-lg" href="#proyectos">
-              <i class="fa-solid fa-diagram-project me-2"></i> Ver proyectos
-            </a>
-            <a class="btn btn-outline-light btn-lg" href="{% static 'portfolio/CVJOSECALLEJA.pdf' %}" target="_blank"
-              rel="noreferrer">
-              <i class="fa-regular fa-file-lines me-2"></i> Descargar CV
-            </a>
-          </div>
+        <p class="lead text-secondary mb-4 hero-lead">
+          Más de 4 años en el rubro. Apasionado por crear soluciones tecnológicas con impacto e innovación.
+        </p>
 
-          <div class="d-flex align-items-center gap-2 mt-4">
-            <a class="btn btn-outline-light btn-icon" href="mailto:info@josecalleja.lat" aria-label="Email">
-              <i class="fa-regular fa-envelope"></i>
-            </a>
-            <a class="btn btn-outline-light btn-icon" href="https://www.linkedin.com/in/jose-calleja-24a45923a/"
-              target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a class="btn btn-outline-light btn-icon" href="https://github.com/josecallejac" target="_blank"
-              rel="noreferrer" aria-label="GitHub">
-              <i class="fa-brands fa-github"></i>
-            </a>
-          </div>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a class="btn btn-primary btn-lg px-4" href="#proyectos">
+            Ver proyectos
+          </a>
+          <a class="btn btn-outline-secondary btn-lg px-4" href="{% static 'portfolio/CVJOSECALLEJA.pdf' %}"
+            target="_blank" rel="noreferrer">
+            Descargar CV
+          </a>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <a class="btn btn-outline-secondary btn-icon" href="mailto:info@josecalleja.dev" aria-label="Email">
+            <i class="fa-regular fa-envelope"></i>
+          </a>
+          <a class="btn btn-outline-secondary btn-icon" href="https://www.linkedin.com/in/jose-calleja-24a45923a/"
+            target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a class="btn btn-outline-secondary btn-icon" href="https://github.com/josecallejac" target="_blank"
+            rel="noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
         </div>
       </div>
 
-      <div class="col-lg-5 text-center">
+      <div class="col-lg-5 text-center reveal" style="--reveal-i: 2">
         <img src="{% static 'portfolio/joseprogramador.webp' %}" alt="Foto de José Calleja"
           class="hero-avatar img-fluid" width="320" height="320" loading="eager" fetchpriority="high"
           decoding="async">
@@ -62,13 +65,14 @@
 
 <section id="experiencia" class="section">
   <div class="container">
-    <div class="mb-4">
+    <div class="mb-5 reveal">
+      <p class="eyebrow mb-2">Trayectoria</p>
       <h2 class="section-title fw-bold mb-2">Experiencia</h2>
       <p class="text-secondary mb-0">Roles recientes y tecnologías principales.</p>
     </div>
 
     <div class="timeline">
-      <div class="timeline-item">
+      <div class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <h3 class="exp-title mb-2">Developer Web FrontEnd/BackEnd · Soporte TI</h3>
@@ -88,7 +92,7 @@
         </div>
       </div>
 
-      <div class="timeline-item">
+      <div class="timeline-item reveal" style="--reveal-i: 1">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
           <h3 class="exp-title mb-2">Software Engineer</h3>
@@ -108,33 +112,66 @@
   </div>
 </section>
 
-<section id="proyectos" class="section bg-body">
+<section id="skills" class="section">
   <div class="container">
-    <div class="text-center mb-4">
+    <div class="text-center mb-5 reveal">
+      <p class="eyebrow mb-2">Stack</p>
+      <h2 class="section-title fw-bold mb-2">Skills</h2>
+      <p class="text-secondary mb-0">Tecnologías y herramientas que uso a diario.</p>
+    </div>
+
+    <div class="row g-3 justify-content-center">
+      {% for skill in skills %}
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal skill-pop" style="--reveal-i: {{ forloop.counter0 }}">
+        <div class="skill-box text-center h-100">
+          <i class="{{ skill.icon }} fa-2x"></i>
+          <span class="d-block mt-2 fw-semibold small">{{ skill.name }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <p class="eyebrow mb-2">Portafolio</p>
       <h2 class="section-title fw-bold mb-2">Proyectos</h2>
       <p class="text-secondary mb-0">Algunos trabajos destacados.</p>
     </div>
 
     <div class="row g-4 justify-content-center">
       {% for project in projects %}
-      <div class="col-sm-6 col-lg-4 d-flex">
+      <div class="col-sm-6 col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0 }}">
         <div class="card card-project h-100 border-0 w-100">
-          <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" loading="lazy"
-            style="height: 200px; object-fit: cover;">
+          <a href="{% url 'project_detail' project.pk %}" aria-label="Ver detalle de {{ project.title }}">
+            <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" loading="lazy"
+              style="height: 200px; object-fit: cover;">
+          </a>
 
-          <div class="card-body text-center">
+          <div class="card-body text-center d-flex flex-column">
             <small class="text-secondary d-block mb-2">{{ project.date|date:'M Y' }}</small>
 
             <h3 class="h5 fw-bold mb-2">{{ project.title }}</h3>
             <p class="text-secondary mb-3">{{ project.description }}</p>
 
-            {% if project.url %}
-            <a href="{{ project.url }}" class="btn btn-primary btn-sm" target="_blank" rel="noreferrer">
-              <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Ver proyecto
-            </a>
-            {% else %}
-            <span class="badge text-bg-light text-secondary">Sin enlace público</span>
+            {% if project.technology_list %}
+            <div class="exp-tags justify-content-center mb-3">
+              {% for tech in project.technology_list %}<span>{{ tech }}</span>{% endfor %}
+            </div>
             {% endif %}
+
+            <div class="mt-auto d-flex justify-content-center gap-2">
+              <a href="{% url 'project_detail' project.pk %}" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-circle-info me-1"></i> Detalle
+              </a>
+              {% if project.url %}
+              <a href="{{ project.url }}" class="btn btn-outline-primary btn-sm" target="_blank" rel="noreferrer">
+                <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Ver online
+              </a>
+              {% endif %}
+            </div>
           </div>
         </div>
       </div>
@@ -145,21 +182,46 @@
 
 <section id="contacto" class="section">
   <div class="container">
-    <div class="p-4 p-md-5 rounded-4 border bg-white shadow-sm">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-8">
+    <div class="p-4 p-md-5 rounded-4 border surface-card reveal">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <p class="eyebrow mb-2">Contacto</p>
           <h2 class="fw-bold mb-2">¿Hablamos?</h2>
-          <p class="text-secondary mb-0">
+          <p class="text-secondary mb-4">
             Si tienes una idea, un proyecto o quieres mejorar la visual de tu producto, feliz de ayudar.
           </p>
+          <div class="d-flex flex-column gap-2">
+            <a class="btn btn-outline-primary" href="mailto:info@josecalleja.dev">
+              <i class="fa-regular fa-envelope me-2"></i> info@josecalleja.dev
+            </a>
+            <a class="btn btn-outline-primary" href="{% url 'blog:posts' %}">
+              <i class="fa-solid fa-briefcase me-2"></i> Ver trabajos
+            </a>
+          </div>
         </div>
-        <div class="col-lg-4 d-flex justify-content-lg-end gap-2">
-          <a class="btn btn-primary" href="mailto:info@josecalleja.lat">
-            <i class="fa-regular fa-envelope me-2"></i> Enviar email
-          </a>
-          <a class="btn btn-outline-primary" href="{% url 'blog:posts' %}">
-            <i class="fa-solid fa-briefcase me-2"></i> Ver trabajos
-          </a>
+        <div class="col-lg-7">
+          <form method="post" action="{% url 'contact' %}">
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="{{ contact_form.name.id_for_label }}" class="form-label">{{ contact_form.name.label }}</label>
+                {{ contact_form.name }}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ contact_form.email.id_for_label }}" class="form-label">{{ contact_form.email.label }}</label>
+                {{ contact_form.email }}
+              </div>
+              <div class="col-12">
+                <label for="{{ contact_form.message.id_for_label }}" class="form-label">{{ contact_form.message.label }}</label>
+                {{ contact_form.message }}
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-regular fa-paper-plane me-2"></i> Enviar mensaje
+                </button>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </div>

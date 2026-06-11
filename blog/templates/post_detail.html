@@ -15,12 +15,12 @@
       
     </header>
 
-    <div class="rounded-4 overflow-hidden shadow-sm border bg-white mb-4">
+    <div class="rounded-4 overflow-hidden shadow-sm border bg-body mb-4">
       <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid w-100"
         style="max-height: 420px; object-fit: cover;" loading="lazy">
     </div>
 
-    <div class="content-prose bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+    <div class="content-prose bg-body border rounded-4 p-4 p-md-5 shadow-sm">
       {{ post.description|safe }}
     </div>
   </div>

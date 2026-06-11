@@ -24,6 +24,8 @@ from portfolio import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+    path('proyecto/<int:pk>/', views.project_detail, name='project_detail'),
+    path('contacto/', views.contact, name='contact'),
     # Canonical: "Trabajos" (antes "Blog")
     path('trabajos/', include('blog.urls')),
 
