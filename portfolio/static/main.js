@@ -84,6 +84,26 @@
   });
 })();
 
+// Filtro de skills por categoría
+(function () {
+  var filters = document.querySelectorAll('.skill-filter');
+  var items = document.querySelectorAll('.skill-item');
+  if (!filters.length || !items.length) return;
+
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filters.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      var filter = btn.getAttribute('data-filter');
+      items.forEach(function (item) {
+        var match = filter === 'all' || item.getAttribute('data-category') === filter;
+        item.classList.toggle('skill-dimmed', !match);
+      });
+    });
+  });
+})();
+
 // Spotlight en las cards de skills: el glow sigue al cursor
 (function () {
   if (window.matchMedia('(hover: none)').matches) return;

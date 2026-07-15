@@ -351,29 +351,47 @@ a:hover {
   color: #fff !important;
 }
 
-/* Línea de tiempo */
+/* Línea de tiempo: la línea se desvanece hacia el pasado */
 .timeline {
   position: relative;
   padding: 1rem 0;
   margin-left: 2rem;
-  border-left: 1px solid var(--app-border);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom,
+      rgba(var(--bs-primary-rgb), 0.55),
+      rgba(var(--bs-primary-rgb), 0.15) 60%,
+      transparent);
 }
 
 .timeline-item {
   position: relative;
   margin-bottom: 3rem;
+  padding-left: 2rem;
 }
 
 .timeline-dot {
   position: absolute;
   left: -7px;
-  top: 0.5rem;
-  width: 12px;
-  height: 12px;
-  background-color: var(--bs-primary);
+  top: 0.75rem;
+  width: 13px;
+  height: 13px;
+  background-color: var(--app-bg);
+  border: 3px solid var(--bs-primary);
   border-radius: 50%;
-  border: 3px solid var(--app-bg);
-  box-shadow: 0 0 0 1px var(--app-border);
+}
+
+/* El rol actual late, como el status-dot del hero */
+.timeline-dot-current {
+  background-color: var(--bs-primary);
+  animation: pulse-dot 2s ease-in-out infinite;
 }
 
 .timeline-content {
@@ -382,12 +400,31 @@ a:hover {
   color: var(--app-text);
   border: 1px solid var(--app-border);
   border-radius: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .timeline-content:hover {
-  border-color: rgba(var(--bs-primary-rgb), 0.3);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+  border-color: rgba(var(--bs-primary-rgb), 0.35);
+  box-shadow: 0 12px 32px rgba(6, 95, 70, 0.08);
+  transform: translateX(4px);
+}
+
+/* Período como pill, el rol vigente en verde */
+.exp-period {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--app-muted);
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  white-space: nowrap;
+}
+
+.exp-period-current {
+  color: var(--bs-primary);
+  border-color: rgba(var(--bs-primary-rgb), 0.35);
+  background-color: rgba(var(--bs-primary-rgb), 0.08);
 }
 
 /* Título */
@@ -460,16 +497,92 @@ a:hover {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* Skills */
+/* Filtros de skills */
+.skill-filter {
+  border: 1px solid var(--app-border);
+  background: transparent;
+  color: var(--app-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.skill-filter:hover {
+  color: var(--bs-primary);
+  border-color: rgba(var(--bs-primary-rgb), 0.4);
+}
+
+.skill-filter.active {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: #fff;
+}
+
+/* Filtrado: las que no aplican se atenúan y encogen */
+.skill-item {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.reveal.skill-pop.skill-item.skill-dimmed {
+  opacity: 0.18;
+  transform: scale(0.92);
+  pointer-events: none;
+}
+
+.skill-level {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--bs-primary);
+  background-color: rgba(var(--bs-primary-rgb), 0.1);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+
+/* Skills: tile horizontal con icono en squircle */
 .skill-box {
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
   background-color: var(--app-surface);
   border: 1px solid var(--app-border);
   border-radius: 1rem;
-  padding: 1.5rem 0.75rem;
+  padding: 1.1rem 1.25rem;
   color: var(--app-text);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skill-icon-wrap {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background-color: rgba(var(--bs-primary-rgb), 0.1);
+  font-size: 1.4rem;
+  transition: background-color 0.25s ease;
+}
+
+.skill-box:hover .skill-icon-wrap {
+  background-color: rgba(var(--bs-primary-rgb), 0.18);
+}
+
+.skill-info {
+  min-width: 0;
+}
+
+.skill-blurb {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  color: var(--app-muted);
 }
 
 /* Spotlight que sigue el cursor (coordenadas via main.js) */
@@ -503,33 +616,22 @@ a:hover {
 }
 
 @keyframes skill-icon-pulse {
-  0% {
-    color: var(--app-muted);
+  0%, 100% {
     transform: none;
   }
   40% {
-    color: var(--bs-primary);
     transform: scale(1.18);
-  }
-  100% {
-    color: var(--app-muted);
-    transform: none;
   }
 }
 
 .skill-box i {
-  color: var(--app-muted);
-  transition: color 0.25s ease;
+  color: var(--bs-primary);
 }
 
 .skill-box:hover {
   transform: translateY(-4px);
   border-color: rgba(var(--bs-primary-rgb), 0.4);
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-}
-
-.skill-box:hover i {
-  color: var(--bs-primary);
 }
 
 /* Contacto */
@@ -575,7 +677,8 @@ a:hover {
   .hero-avatar,
   .card-project img,
   .skill-box,
-  .status-dot {
+  .status-dot,
+  .timeline-dot-current {
     transition: none;
     animation: none;
   }

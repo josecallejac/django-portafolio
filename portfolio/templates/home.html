@@ -73,10 +73,13 @@
 
     <div class="timeline">
       <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
+        <div class="timeline-dot timeline-dot-current"></div>
         <div class="timeline-content">
-          <h3 class="exp-title mb-2">Developer Web FrontEnd/BackEnd · Soporte TI</h3>
-          <p class="exp-company mb-2">TS Latam · Enero 2024 - Presente</p>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="exp-title mb-0">Developer Web FrontEnd/BackEnd · Soporte TI</h3>
+            <span class="exp-period exp-period-current">Ene 2024 — Presente</span>
+          </div>
+          <p class="exp-company mb-2">TS Latam</p>
           <p class="exp-description mb-3">
             Desarrollo de aplicaciones web escalables, con foco en código limpio y buenas prácticas, mejorando la
             experiencia visual de sitios y sistemas.
@@ -95,8 +98,11 @@
       <div class="timeline-item reveal" style="--reveal-i: 1">
         <div class="timeline-dot"></div>
         <div class="timeline-content">
-          <h3 class="exp-title mb-2">Software Engineer</h3>
-          <p class="exp-company mb-2">Arcadius Entertainment · Junio 2023 - Diciembre 2023</p>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="exp-title mb-0">Software Engineer</h3>
+            <span class="exp-period">Jun 2023 — Dic 2023</span>
+          </div>
+          <p class="exp-company mb-2">Arcadius Entertainment</p>
           <p class="exp-description mb-3">
             Desarrollo de videojuego utilizando el motor gráfico UE5.
           </p>
@@ -114,18 +120,35 @@
 
 <section id="skills" class="section">
   <div class="container">
-    <div class="text-center mb-5 reveal">
+    <div class="text-center mb-4 reveal">
       <p class="eyebrow mb-2">Stack</p>
       <h2 class="section-title fw-bold mb-2">Skills</h2>
       <p class="text-secondary mb-0">Tecnologías y herramientas que uso a diario.</p>
     </div>
 
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 reveal skill-filters" role="group"
+      aria-label="Filtrar skills por categoría">
+      <button type="button" class="skill-filter active" data-filter="all">Todas</button>
+      <button type="button" class="skill-filter" data-filter="frontend">Frontend</button>
+      <button type="button" class="skill-filter" data-filter="backend">Backend</button>
+      <button type="button" class="skill-filter" data-filter="tools">Herramientas</button>
+    </div>
+
     <div class="row g-3 justify-content-center">
       {% for skill in skills %}
-      <div class="col-6 col-sm-4 col-md-3 col-lg-2 reveal skill-pop" style="--reveal-i: {{ forloop.counter0 }}">
-        <div class="skill-box text-center h-100">
-          <i class="{{ skill.icon }} fa-2x"></i>
-          <span class="d-block mt-2 fw-semibold small">{{ skill.name }}</span>
+      <div class="col-12 col-sm-6 col-lg-4 reveal skill-pop skill-item" data-category="{{ skill.category }}"
+        style="--reveal-i: {{ forloop.counter0 }}">
+        <div class="skill-box h-100">
+          <span class="skill-icon-wrap" aria-hidden="true">
+            <i class="{{ skill.icon }}"></i>
+          </span>
+          <span class="skill-info">
+            <span class="d-flex align-items-center gap-2">
+              <span class="fw-bold">{{ skill.name }}</span>
+              <span class="skill-level">{{ skill.level }}</span>
+            </span>
+            <span class="skill-blurb">{{ skill.blurb }}</span>
+          </span>
         </div>
       </div>
       {% endfor %}
