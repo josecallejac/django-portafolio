@@ -1,0 +1,40 @@
+services:
+  web:
+    build: .
+    container_name: portafolio-web
+    ports:
+      - "8002:8000"
+    environment:
+      DJANGO_ENV: production
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?define DJANGO_SECRET_KEY en .env}
+      DJANGO_ALLOWED_HOSTS: josecalleja.dev,www.josecalleja.dev,localhost,127.0.0.1
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/portfolio
+      DATABASE_SSL_REQUIRE: "false"
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    container_name: portafolio-db
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d portfolio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  media_data:
