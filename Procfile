@@ -1,1 +1,0 @@
-web: python manage.py collectstatic --noinput && gunicorn django_portfolio.wsgi

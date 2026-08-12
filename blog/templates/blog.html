@@ -3,52 +3,102 @@
 {% block title %}Trabajos | José Calleja{% endblock %}
 
 {% block content %}
-
 <section class="section">
   <div class="container">
-    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-2 mb-4">
-      <div>
-        <h1 class="display-6 fw-bold mb-2">Trabajos</h1>
-        <p class="text-secondary mb-0">Hay {{ total_posts }} trabajo{{ total_posts|pluralize:"s" }}.</p>
-      </div>
 
-      <a class="btn btn-outline-primary" href="{% url 'home' %}#inicio">
-        <i class="fa-solid fa-arrow-left me-2"></i> Volver al inicio
+    <!-- Section Header -->
+    <div class="text-center mb-5 reveal">
+      <p class="eyebrow mb-2">Blog</p>
+      <h1 class="section-title fw-bold mb-2">Trabajos</h1>
+      <p class="text-secondary mb-0">
+        {{ total_posts }} trabajo{{ total_posts|pluralize:"s" }} publicado{{ total_posts|pluralize:"s" }}.
+      </p>
+    </div>
+
+    <!-- Back Button -->
+    <div class="d-flex justify-content-end mb-4 reveal" style="--reveal-i: 1">
+      <a class="btn btn-outline-secondary btn-sm" href="{% url 'home' %}#inicio">
+        <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i> Volver al inicio
       </a>
     </div>
 
-    <div class="row g-4">
+    <!-- Posts Grid -->
+    <div class="row g-4 justify-content-center">
       {% for post in posts %}
-      <div class="col-sm-6 col-lg-4">
-        <article class="card h-100 border-0 shadow-sm">
-          <a href="{% url 'blog:post_detail' post.id %}" class="text-decoration-none">
-            <img class="card-img-top" src="{{ post.image.url }}" alt="{{ post.title }}"
-              style="height: 190px; object-fit: cover;" loading="lazy">
+      <div class="col-sm-6 col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0|add:2 }}">
+        <article class="card card-blog h-100 border-0 w-100 surface-card position-relative">
+          <a href="{% url 'blog:post_detail' post.id %}" class="card-blog-img-link"
+            tabindex="-1" aria-hidden="true">
+            <img class="card-img-top card-blog-img" src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
           </a>
 
-          <div class="card-body">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-              <small class="text-secondary">{{ post.date|date:'d M Y' }}</small>
-            </div>
+          <div class="card-body d-flex flex-column p-4">
+            <span class="badge-date mb-3 align-self-start">
+              <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>
+              {{ post.date|date:'d M Y' }}
+            </span>
 
             <h2 class="h5 fw-bold mb-2">
-              <a class="text-body text-decoration-none" href="{% url 'blog:post_detail' post.id %}">
+              <a class="text-body text-decoration-none card-blog-title stretched-link"
+                href="{% url 'blog:post_detail' post.id %}">
                 {{ post.title }}
               </a>
             </h2>
-            <p class="text-secondary mb-0">{{ post.description|striptags|truncatechars:140 }}</p>
+            <p class="text-secondary mb-0 flex-grow-1">{{ post.description|striptags|truncatechars:140 }}</p>
           </div>
 
-          <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
-            <a class="btn btn-primary btn-sm" href="{% url 'blog:post_detail' post.id %}">
-              Ver detalle <i class="fa-solid fa-arrow-right ms-1"></i>
+          <div class="card-footer bg-transparent border-0 pt-0 pb-4 px-4">
+            <a class="btn btn-cta-primary btn-sm w-100" href="{% url 'blog:post_detail' post.id %}" tabindex="-1" aria-hidden="true">
+              Ver detalle <i class="fa-solid fa-arrow-right ms-2 btn-icon-transition" aria-hidden="true"></i>
             </a>
           </div>
         </article>
       </div>
       {% endfor %}
     </div>
+
+    <!-- Pagination -->
+    {% if posts.has_other_pages %}
+    <nav aria-label="Navegación de páginas" class="mt-5 reveal">
+      <ul class="pagination justify-content-center">
+        {% if posts.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ posts.previous_page_number }}" aria-label="Anterior">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link" aria-label="Anterior">&laquo;</span>
+        </li>
+        {% endif %}
+
+        {% for i in posts.paginator.page_range %}
+          {% if posts.number == i %}
+          <li class="page-item active" aria-current="page">
+            <span class="page-link">{{ i }}</span>
+          </li>
+          {% else %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if posts.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ posts.next_page_number }}" aria-label="Siguiente">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link" aria-label="Siguiente">&raquo;</span>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
   </div>
 </section>
-
 {% endblock %}

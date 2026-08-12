@@ -25,6 +25,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     path('proyecto/<int:pk>/', views.project_detail, name='project_detail'),
+    path('healthz/', views.healthz, name='healthz'),
     path('contacto/', views.contact, name='contact'),
     # Canonical: "Trabajos" (antes "Blog")
     path('trabajos/', include('blog.urls')),
@@ -35,4 +36,5 @@ urlpatterns = [
     path('blog/', RedirectView.as_view(pattern_name='blog:posts', permanent=True)),
 ]
 
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

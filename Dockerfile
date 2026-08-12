@@ -17,8 +17,6 @@ COPY . .
 
 RUN chmod +x /app/docker/entrypoint.sh
 
-RUN python manage.py collectstatic --noinput
-
 EXPOSE 8000
 
 ENTRYPOINT ["/app/docker/entrypoint.sh"]

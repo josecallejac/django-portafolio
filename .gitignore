@@ -5,6 +5,12 @@ db.sqlite3
 staticfiles
 
 .env
-.env.example
 
 media/
+.agents/
+portfolio/tests_interactive.py
+portfolio/tests_selenium.py
+portfolio/static/django-logo.svg
+TEST_*.md
+PROJECT.md
+ORIGINAL_REQUEST.md

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.sqlite3
+venv/
+media/
+staticfiles/
+.agents/
+portfolio/tests_interactive.py
+portfolio/tests_selenium.py
+portfolio/static/django-logo.svg
+TEST_*.md
+PROJECT.md
+ORIGINAL_REQUEST.md

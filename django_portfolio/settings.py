@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 from pathlib import Path
 import dj_database_url
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 import os
 from urllib.parse import urlparse
 
@@ -50,13 +51,22 @@ def _env_truthy(value: str | None) -> bool:
     return value.strip().lower() in {"1", "true", "t", "yes", "y", "on"}
 
 
+def _env_list(name: str, default: list[str]) -> list[str]:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return [item.strip() for item in value.split(",") if item.strip()]
+
+
 _is_production = _django_env in {"prod", "production"}
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    'django-insecure-zbkvl^otc*ui_pa6oia*8uc8(9+6nmxt6ujb)o8+1cb%-*_zbu',
-)
+if _is_production:
+    SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+    if not SECRET_KEY:
+        raise ImproperlyConfigured("DJANGO_SECRET_KEY must be set in production")
+else:
+    SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or os.getenv("SECRET_KEY") or "django-insecure-local-development-key"
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = _env_truthy(os.getenv("DEBUG", "0" if _is_production else "1"))
@@ -124,8 +134,11 @@ def _is_local_database(url: str) -> bool:
         return False
     return host in {"localhost", "127.0.0.1", "::1"}
 
-# En producción (Railway) se usa `DATABASE_URL` (PostgreSQL).
-# En local, si no existe `DATABASE_URL`, se usa SQLite para evitar quedar "sin DB".
+# En producción se usa `DATABASE_URL` (PostgreSQL).
+# En local, si no existe `DATABASE_URL`, se usa SQLite para facilitar el desarrollo.
+if _is_production and not DATABASE_URL:
+    raise ImproperlyConfigured("DATABASE_URL must be set in production")
+
 if DATABASE_URL:
     ssl_require = (
         _env_truthy(DATABASE_SSL_REQUIRE)
@@ -195,7 +208,7 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
@@ -215,16 +228,33 @@ CACHES = {
     }
 }
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'web-production-fbc1.up.railway.app', 'josecalleja.dev', 'www.josecalleja.dev']
+ALLOWED_HOSTS = _env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    ["localhost", "127.0.0.1", "josecalleja.dev", "www.josecalleja.dev"],
+)
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://web-production-fbc1.up.railway.app',
-    'https://josecalleja.dev',
-    'https://www.josecalleja.dev',
-]
+CSRF_TRUSTED_ORIGINS = _env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS",
+    ["https://josecalleja.dev", "https://www.josecalleja.dev"],
+)
 
-# Email (formulario de contacto).
-# En local se imprime en consola; en producción configurar SMTP por env vars.
+# Cloudflare Tunnel terminates TLS before forwarding traffic to the container.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = _env_truthy(os.getenv("SECURE_SSL_REDIRECT", "1" if _is_production else "0"))
+SECURE_REDIRECT_EXEMPT = [r"^healthz/?$"]
+SESSION_COOKIE_SECURE = _env_truthy(os.getenv("SESSION_COOKIE_SECURE", "1" if _is_production else "0"))
+CSRF_COOKIE_SECURE = _env_truthy(os.getenv("CSRF_COOKIE_SECURE", "1" if _is_production else "0"))
+SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = _env_truthy(os.getenv("SECURE_HSTS_INCLUDE_SUBDOMAINS", "0"))
+SECURE_HSTS_PRELOAD = _env_truthy(os.getenv("SECURE_HSTS_PRELOAD", "0"))
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+CONTACT_FORM_ENABLED = _env_truthy(
+    os.getenv("CONTACT_FORM_ENABLED", "0" if _is_production else "1")
+)
+
+# Email del formulario de contacto. El formulario permanece desactivado en producción
+# hasta que exista un proveedor SMTP funcional.
 EMAIL_BACKEND = os.getenv(
     "EMAIL_BACKEND",
     "django.core.mail.backends.smtp.EmailBackend"
@@ -236,5 +266,9 @@ EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = _env_truthy(os.getenv("EMAIL_USE_TLS", "1"))
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "no-reply@josecalleja.dev")
-CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "info@josecalleja.dev")
+EMAIL_USE_SSL = _env_truthy(os.getenv("EMAIL_USE_SSL", "0"))
+EMAIL_TIMEOUT = int(os.getenv("EMAIL_TIMEOUT", "10"))
+if EMAIL_USE_TLS and EMAIL_USE_SSL:
+    raise ImproperlyConfigured("EMAIL_USE_TLS and EMAIL_USE_SSL cannot both be enabled")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "contacto@josecalleja.dev")
+CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "contacto@josecalleja.dev")

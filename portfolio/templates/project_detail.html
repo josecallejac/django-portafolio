@@ -6,22 +6,32 @@
 {% block content %}
 <section class="section">
   <div class="container" style="max-width: 900px;">
-    <nav aria-label="breadcrumb" class="mb-4">
-      <ol class="breadcrumb">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-4 reveal">
+      <ol class="breadcrumb breadcrumb-modern">
         <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
         <li class="breadcrumb-item"><a href="{% url 'home' %}#proyectos">Proyectos</a></li>
         <li class="breadcrumb-item active" aria-current="page">{{ project.title }}</li>
       </ol>
     </nav>
 
-    <div class="card border rounded-4 overflow-hidden surface-card">
-      <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}"
-        style="max-height: 420px; object-fit: cover;">
+    <!-- Project Card -->
+    <article class="project-detail-card surface-card rounded-4 overflow-hidden reveal" style="--reveal-i: 1">
+      <div class="project-detail-hero">
+        <img src="{{ project.image.url }}" class="project-detail-img" alt="{{ project.title }}" loading="eager">
+        <div class="project-detail-hero-overlay"></div>
+      </div>
 
-      <div class="card-body p-4 p-md-5">
+      <div class="p-4 p-md-5">
+        <p class="eyebrow mb-2">Proyecto</p>
+
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <h1 class="h2 fw-bold mb-0">{{ project.title }}</h1>
-          <small class="text-secondary">{{ project.date|date:'F Y' }}</small>
+          <h1 class="section-title fw-bold mb-0">{{ project.title }}</h1>
+          <span class="badge-date">
+            <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>
+            {{ project.date|date:'F Y' }}
+          </span>
         </div>
 
         {% if project.technology_list %}
@@ -34,27 +44,29 @@
           {% if project.long_description %}
           {{ project.long_description|safe }}
           {% else %}
-          <p>{{ project.description }}</p>
+          <p class="lead text-secondary">{{ project.description }}</p>
           {% endif %}
         </div>
 
-        <div class="d-flex flex-wrap gap-2">
+        <hr class="my-4" style="border-color: var(--border-color);">
+
+        <div class="d-flex flex-wrap gap-3">
           {% if project.url %}
-          <a href="{{ project.url }}" class="btn btn-primary" target="_blank" rel="noreferrer">
-            <i class="fa-solid fa-arrow-up-right-from-square me-2"></i> Ver online
+          <a href="{{ project.url }}" class="btn btn-cta-primary" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square me-2" aria-hidden="true"></i> Ver online<span class="visually-hidden"> (abre en una nueva pestaña)</span>
           </a>
           {% endif %}
           {% if project.repo_url %}
-          <a href="{{ project.repo_url }}" class="btn btn-outline-primary" target="_blank" rel="noreferrer">
-            <i class="fa-brands fa-github me-2"></i> Código
+          <a href="{{ project.repo_url }}" class="btn btn-cta-secondary" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github me-2" aria-hidden="true"></i> Código fuente<span class="visually-hidden"> (abre en una nueva pestaña)</span>
           </a>
           {% endif %}
           <a href="{% url 'home' %}#proyectos" class="btn btn-outline-secondary">
-            <i class="fa-solid fa-arrow-left me-2"></i> Volver
+            <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i> Volver
           </a>
         </div>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 {% endblock %}
