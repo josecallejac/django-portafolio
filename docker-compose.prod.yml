@@ -2,6 +2,8 @@ services:
   web:
     build: .
     container_name: portafolio-web
+    mem_limit: 512m
+    pids_limit: 256
     expose:
       - "8000"
     environment:
@@ -62,6 +64,8 @@ services:
   db:
     image: postgres:16-alpine
     container_name: portafolio-db
+    mem_limit: 512m
+    pids_limit: 256
     environment:
       POSTGRES_DB: portfolio
       POSTGRES_USER: postgres
