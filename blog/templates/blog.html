@@ -7,26 +7,24 @@
   <div class="container">
 
     <!-- Section Header -->
-    <div class="text-center mb-5 reveal">
-      <p class="eyebrow mb-2">Blog</p>
-      <h1 class="section-title fw-bold mb-2">Trabajos</h1>
-      <p class="text-secondary mb-0">
-        {{ total_posts }} trabajo{{ total_posts|pluralize:"s" }} publicado{{ total_posts|pluralize:"s" }}.
-      </p>
-    </div>
-
-    <!-- Back Button -->
-    <div class="d-flex justify-content-end mb-4 reveal" style="--reveal-i: 1">
-      <a class="btn btn-outline-secondary btn-sm" href="{% url 'home' %}#inicio">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5 reveal">
+      <div>
+        <p class="eyebrow mb-2">Archivo</p>
+        <h1 class="section-title fw-bold mb-2">Trabajos</h1>
+        <p class="section-subtitle mb-0">
+          {{ total_posts }} trabajo{{ total_posts|pluralize:"s" }} publicado{{ total_posts|pluralize:"s" }}.
+        </p>
+      </div>
+      <a class="btn btn-cta-secondary btn-sm align-self-start align-self-md-auto" href="{% url 'home' %}#inicio">
         <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i> Volver al inicio
       </a>
     </div>
 
     <!-- Posts Grid -->
-    <div class="row g-4 justify-content-center">
+    <div class="row g-4">
       {% for post in posts %}
-      <div class="col-sm-6 col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0|add:2 }}">
-        <article class="card card-blog h-100 border-0 w-100 surface-card position-relative">
+      <div class="col-sm-6 col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0|add:1 }}">
+        <article class="card card-blog h-100 w-100 surface-card position-relative">
           <a href="{% url 'blog:post_detail' post.id %}" class="card-blog-img-link"
             tabindex="-1" aria-hidden="true">
             <img class="card-img-top card-blog-img" src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
@@ -38,7 +36,7 @@
               {{ post.date|date:'d M Y' }}
             </span>
 
-            <h2 class="h5 fw-bold mb-2">
+            <h2 class="h5 mb-2">
               <a class="text-body text-decoration-none card-blog-title stretched-link"
                 href="{% url 'blog:post_detail' post.id %}">
                 {{ post.title }}
@@ -47,10 +45,10 @@
             <p class="text-secondary mb-0 flex-grow-1">{{ post.description|striptags|truncatechars:140 }}</p>
           </div>
 
-          <div class="card-footer bg-transparent border-0 pt-0 pb-4 px-4">
-            <a class="btn btn-cta-primary btn-sm w-100" href="{% url 'blog:post_detail' post.id %}" tabindex="-1" aria-hidden="true">
-              Ver detalle <i class="fa-solid fa-arrow-right ms-2 btn-icon-transition" aria-hidden="true"></i>
-            </a>
+          <div class="card-footer bg-transparent border-top border-subtle py-3 px-4">
+            <span class="editorial-link-inline">
+              Ver detalle <i class="fa-solid fa-arrow-right ms-1 btn-icon-transition" aria-hidden="true"></i>
+            </span>
           </div>
         </article>
       </div>

@@ -54,8 +54,8 @@ ARCHITECTURE_PILLARS = [
         "description": "Desarrollo de interfaces modernas, adaptables e interactivas enfocadas en la experiencia de usuario, accesibilidad y rendimiento.",
         "techs": [
             {"name": "Angular", "icon": "fa-brands fa-angular", "level": "+2 años"},
+            {"name": "Next.js", "icon": "fa-solid fa-N", "level": "+2 años"},
             {"name": "JavaScript (ES6+)", "icon": "fa-brands fa-js", "level": "+4 años"},
-            {"name": "HTML5 / CSS3", "icon": "fa-brands fa-html5", "level": "+4 años"},
             {"name": "Bootstrap", "icon": "fa-brands fa-bootstrap", "level": "+3 años"},
         ],
         "highlights": [

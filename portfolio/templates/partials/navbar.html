@@ -1,8 +1,11 @@
 {% load static %}
 
-<nav class="navbar navbar-expand-lg fixed-top app-navbar surface-glass shadow-sm">
+<nav class="navbar navbar-expand-lg fixed-top app-navbar surface-glass">
   <div class="container">
-    <a class="navbar-brand text-display fw-bold" href="{% url 'home' %}">José Calleja<span class="text-primary">.</span></a>
+    <a class="navbar-brand text-display" href="{% url 'home' %}">
+      <span class="brand-monogram" aria-hidden="true">JC</span>
+      <span class="brand-wordmark">José Calleja<span class="brand-dot">.</span></span>
+    </a>
 
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
       aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú">
@@ -10,7 +13,7 @@
     </button>
 
     <div class="collapse navbar-collapse" id="mainNavbar">
-      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
         <li class="nav-item">
           <a class="nav-link px-3" href="{% url 'home' %}#experiencia">Experiencia</a>
         </li>
@@ -19,6 +22,9 @@
         </li>
         <li class="nav-item">
           <a class="nav-link px-3" href="{% url 'home' %}#proyectos">Proyectos</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" href="https://servicios.josecalleja.dev">Servicios</a>
         </li>
         <li class="nav-item">
           <a class="nav-link px-3" href="{% url 'blog:posts' %}">Trabajos</a>
@@ -31,10 +37,10 @@
         </button>
         <a class="btn-ghost-icon btn-ghost-text" href="{% static 'portfolio/CVJOSECALLEJA.pdf' %}" target="_blank"
           rel="noreferrer">
-          <i class="fa-regular fa-file-lines"></i> CV
+          <i class="fa-regular fa-file-lines" aria-hidden="true"></i> CV
         </a>
         <span class="nav-divider d-none d-lg-inline-block" aria-hidden="true"></span>
-        <a class="btn btn-primary btn-sm px-4 ms-lg-2" href="{% url 'home' %}#contacto">
+        <a class="btn btn-nav-cta btn-sm px-4 ms-lg-1" href="{% url 'home' %}#contacto">
           Contacto
         </a>
       </div>

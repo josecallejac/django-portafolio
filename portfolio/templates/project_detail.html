@@ -5,7 +5,7 @@
 
 {% block content %}
 <section class="section">
-  <div class="container" style="max-width: 900px;">
+  <div class="container" style="max-width: 920px;">
 
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-4 reveal">
@@ -17,17 +17,16 @@
     </nav>
 
     <!-- Project Card -->
-    <article class="project-detail-card surface-card rounded-4 overflow-hidden reveal" style="--reveal-i: 1">
+    <article class="project-detail-card surface-card overflow-hidden reveal" style="--reveal-i: 1">
       <div class="project-detail-hero">
         <img src="{{ project.image.url }}" class="project-detail-img" alt="{{ project.title }}" loading="eager">
-        <div class="project-detail-hero-overlay"></div>
       </div>
 
       <div class="p-4 p-md-5">
-        <p class="eyebrow mb-2">Proyecto</p>
+        <p class="eyebrow mb-2">Caso de estudio</p>
 
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <h1 class="section-title fw-bold mb-0">{{ project.title }}</h1>
+          <h1 class="section-title mb-0">{{ project.title }}</h1>
           <span class="badge-date">
             <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>
             {{ project.date|date:'F Y' }}
@@ -61,7 +60,7 @@
             <i class="fa-brands fa-github me-2" aria-hidden="true"></i> Código fuente<span class="visually-hidden"> (abre en una nueva pestaña)</span>
           </a>
           {% endif %}
-          <a href="{% url 'home' %}#proyectos" class="btn btn-outline-secondary">
+          <a href="{% url 'home' %}#proyectos" class="btn btn-cta-secondary">
             <i class="fa-solid fa-arrow-left me-2" aria-hidden="true"></i> Volver
           </a>
         </div>

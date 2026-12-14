@@ -8,402 +8,566 @@
 {% block content %}
 
 <section id="inicio" class="hero-section">
-  <div class="container section">
+  <div class="hero-grid-backdrop" aria-hidden="true"></div>
+  <div class="container hero-container">
     <div class="row align-items-center g-5">
       <div class="col-lg-7 reveal">
-        <p class="hero-status-badge mb-3">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span class="status-dot-pulse" aria-hidden="true"></span>
-          Disponible para trabajar
-        </p>
+        <div class="hero-status-badge mb-4">
+          <span class="status-indicator" aria-hidden="true">
+            <span class="status-dot"></span>
+            <span class="status-dot-pulse"></span>
+          </span>
+          <span>Disponible para proyectos</span>
+        </div>
 
         <h1 class="hero-title mb-3">
-          Hola, soy<br>José Calleja<span class="text-primary">.</span>
+          Hola, soy<br>
+          <span class="hero-name">José Calleja<span class="brand-dot">.</span></span>
         </h1>
 
         <p class="hero-role mb-4" aria-label="Desarrollador Web">
+          <span class="role-prefix" aria-hidden="true">//</span>
           <span id="typed-role"
-            data-roles='["Desarrollador Web", "Frontend Developer", "Backend Developer"]'></span><span
+            data-roles='["Desarrollador Web", "Frontend Developer", "Backend Developer"]'>Desarrollador Web</span><span
             class="typing-cursor" aria-hidden="true"></span>
         </p>
 
-        <p class="lead text-secondary mb-4 hero-lead">
-          Más de 4 años en el rubro. Apasionado por crear soluciones tecnológicas con impacto, diseño cuidado e innovación.
+        <p class="hero-lead mb-4">
+          Más de 4 años construyendo software web sólido, mantenible y bien diseñado — desde interfaces claras hasta arquitecturas backend pensadas para escalar.
         </p>
 
-        <div class="d-flex flex-wrap gap-3 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
           <a class="btn btn-cta-primary btn-lg" href="#proyectos">
-            Ver proyectos <i class="fa-solid fa-arrow-right ms-2 btn-icon-transition"></i>
+            Ver proyectos <i class="fa-solid fa-arrow-right ms-2 btn-icon-transition" aria-hidden="true"></i>
           </a>
           <a class="btn btn-cta-secondary btn-lg" href="{% static 'portfolio/CVJOSECALLEJA.pdf' %}"
             target="_blank" rel="noreferrer">
-            Descargar CV <i class="fa-regular fa-file-pdf ms-2"></i>
+            Descargar CV <i class="fa-regular fa-file-pdf ms-2" aria-hidden="true"></i>
           </a>
         </div>
 
-        <div class="social-links d-flex align-items-center gap-3">
-          <a class="social-link" href="mailto:contacto@josecalleja.dev" aria-label="Email">
-            <i class="fa-regular fa-envelope"></i>
-          </a>
-          <a class="social-link" href="https://www.linkedin.com/in/jose-calleja-24a45923a/"
-            target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-          <a class="social-link" href="https://github.com/josecallejac" target="_blank"
-            rel="noreferrer" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
+        <div class="hero-meta-bar d-flex flex-wrap align-items-center gap-4 pt-3">
+          <div class="social-links d-flex align-items-center gap-2">
+            <a class="social-link" href="mailto:contacto@josecalleja.dev" aria-label="Email">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/jose-calleja-24a45923a/"
+              target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a class="social-link" href="https://github.com/josecallejac" target="_blank"
+              rel="noreferrer" aria-label="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+          </div>
+          <span class="hero-meta-divider d-none d-sm-inline-block" aria-hidden="true"></span>
+          <div class="hero-meta-facts d-flex flex-wrap align-items-center gap-3">
+            <span class="mono-meta"><strong>+4 años</strong> de experiencia</span>
+            <span class="mono-meta-sep" aria-hidden="true">·</span>
+            <span class="mono-meta">Full-Stack Web</span>
+          </div>
         </div>
       </div>
 
-      <div class="col-lg-5 text-center reveal" style="--reveal-i: 2">
-        <div class="avatar-container">
-          <div class="avatar-glow"></div>
-          <img src="{% static 'portfolio/joseprogramador.webp' %}" alt="Foto de José Calleja"
-            class="hero-avatar img-fluid" width="320" height="320" loading="eager" fetchpriority="high"
-            decoding="async">
+      <div class="col-lg-5 reveal" style="--reveal-i: 2">
+        <figure class="studio-plate mb-0">
+          <div class="studio-plate-aura" aria-hidden="true"></div>
+          <div class="studio-plate-frame">
+            <div class="studio-plate-media">
+              <img src="{% static 'portfolio/joseprogramador.webp' %}" alt="Espacio de trabajo de José Calleja"
+                class="hero-avatar img-fluid" width="440" height="440" loading="eager" fetchpriority="high"
+                decoding="async">
+            </div>
+            <figcaption class="studio-plate-colophon">
+              <span class="colophon-label">ESTUDIO · FULL-STACK</span>
+              <span class="colophon-value">josecalleja.dev</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" class="section section-bordered">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4 reveal">
+        <div class="section-sticky-header">
+          <p class="eyebrow mb-2">Trayectoria</p>
+          <h2 class="section-title mb-3">Experiencia Profesional</h2>
+          <p class="section-subtitle mb-0">
+            Recorrido en desarrollo full-stack, sistemas empresariales en producción y arquitectura interactiva.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="timeline">
+          <!-- Rol 1: TS Latam -->
+          <article class="timeline-item reveal">
+            <div class="timeline-dot timeline-dot-current" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="company-badge-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+                  <div>
+                    <h3 class="exp-title mb-1">Developer Web FrontEnd/BackEnd · Soporte TI</h3>
+                    <p class="exp-company mb-0">TS Latam</p>
+                  </div>
+                </div>
+                <span class="exp-period exp-period-current">
+                  <span class="status-dot-sm me-2" aria-hidden="true"></span>Ene 2024 — Presente
+                </span>
+              </div>
+
+              <p class="exp-description mb-3">
+                Desarrollo de aplicaciones web escalables y mantenibles con foco en código limpio, arquitectura basada en componentes y optimización continua de sistemas empresariales.
+              </p>
+
+              <ul class="exp-achievements list-unstyled mb-4">
+                <li>
+                  <span class="achievement-marker" aria-hidden="true"></span>
+                  <span><strong>Desarrollo Full Stack:</strong> Creación de módulos reactivos en Angular y desarrollo de lógica backend segura en PHP / Symfony.</span>
+                </li>
+                <li>
+                  <span class="achievement-marker" aria-hidden="true"></span>
+                  <span><strong>Optimización DB &amp; APIs:</strong> Diseño de consultas SQL eficientes e integración de servicios RESTful de alto rendimiento.</span>
+                </li>
+                <li>
+                  <span class="achievement-marker" aria-hidden="true"></span>
+                  <span><strong>Soporte TI &amp; Diagnóstico:</strong> Análisis de incidencias técnicas en entorno de producción y mejora constante de la experiencia de usuario.</span>
+                </li>
+              </ul>
+
+              <div class="exp-tags">
+                <span>PHP</span>
+                <span>Symfony</span>
+                <span>Angular</span>
+                <span>SQL</span>
+                <span>APIs REST</span>
+                <span>Desarrollo Web</span>
+                <span>Diseño Web</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Rol 2: Arcadius Entertainment -->
+          <article class="timeline-item reveal" style="--reveal-i: 1">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="company-badge-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
+                  <div>
+                    <h3 class="exp-title mb-1">Software Engineer</h3>
+                    <p class="exp-company mb-0">Arcadius Entertainment</p>
+                  </div>
+                </div>
+                <span class="exp-period">Jun 2023 — Dic 2023</span>
+              </div>
+
+              <p class="exp-description mb-3">
+                Programación y arquitectura de software para proyectos interactivos y desarrollo en motores gráficos de alta fidelidad.
+              </p>
+
+              <ul class="exp-achievements list-unstyled mb-4">
+                <li>
+                  <span class="achievement-marker" aria-hidden="true"></span>
+                  <span><strong>Desarrollo en UE5:</strong> Programación de mecánicas de juego y arquitectura de software en Unreal Engine 5.</span>
+                </li>
+                <li>
+                  <span class="achievement-marker" aria-hidden="true"></span>
+                  <span><strong>Metodología Ágil:</strong> Trabajo colaborativo bajo marco SCRUM para prototipado y cumplimiento de entregables iterativos.</span>
+                </li>
+                <li>
+                  <span class="achievement-marker" aria-hidden="true"></span>
+                  <span><strong>Optimización 3D:</strong> Estructuración de lógica interactiva y assets 3D orientada a rendimiento en tiempo real.</span>
+                </li>
+              </ul>
+
+              <div class="exp-tags">
+                <span>Unreal Engine 5</span>
+                <span>SCRUM</span>
+                <span>Arquitectura de Software</span>
+                <span>Modelo 3D</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experiencia" class="section">
+<section id="skills" class="section section-tinted section-bordered">
   <div class="container">
-    <div class="mb-5 reveal">
-      <p class="eyebrow mb-2">Trayectoria</p>
-      <h2 class="section-title fw-bold mb-2">Experiencia Profesional</h2>
-      <p class="text-secondary mb-0">Mi recorrido en desarrollo de software, roles técnicos y proyectos clave.</p>
+    <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-4 mb-5 reveal">
+      <div>
+        <p class="eyebrow mb-2">Stack Tecnológico</p>
+        <h2 class="section-title mb-2">Habilidades &amp; Arquitectura</h2>
+        <p class="section-subtitle mb-0">
+          Lenguajes, frameworks y pilares técnicos con los que construyo software fiable de extremo a extremo.
+        </p>
+      </div>
+
+      <div class="skill-filters" role="group" aria-label="Filtrar habilidades por área">
+        <button type="button" class="skill-filter active" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="skill-filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+        <button type="button" class="skill-filter" data-filter="backend" aria-pressed="false">Backend</button>
+        <button type="button" class="skill-filter" data-filter="tools" aria-pressed="false">DevOps</button>
+      </div>
     </div>
 
-    <div class="timeline">
-      <!-- Rol 1: TS Latam -->
-      <div class="timeline-item reveal">
-        <div class="timeline-dot timeline-dot-current"></div>
-        <div class="timeline-content">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div class="d-flex align-items-center gap-3">
-              <span class="company-badge-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
-              <div>
-                <h3 class="exp-title h5 fw-bold mb-1">Developer Web FrontEnd/BackEnd · Soporte TI</h3>
-                <p class="exp-company text-primary fw-semibold mb-0">TS Latam</p>
-              </div>
-            </div>
-            <span class="exp-period exp-period-current">
-              <span class="status-dot-sm me-1" aria-hidden="true"></span> Ene 2024 — Presente
+    <!-- Architecture Pillars -->
+    <div class="row g-4 mb-5">
+      {% for pillar in pillars %}
+      <div class="col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0 }}">
+        <article class="pillar-card pillar-item w-100" data-category="{{ pillar.id }}">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="pillar-icon" aria-hidden="true">
+              <i class="{{ pillar.icon }}"></i>
             </span>
+            <span class="pillar-tag">{{ pillar.id }}</span>
           </div>
-
-          <p class="exp-description text-secondary mb-3">
-            Desarrollo de aplicaciones web escalables y mantenibles con foco en código limpio, arquitectura basada en componentes y optimización continua de sistemas empresariales.
-          </p>
-
-          <ul class="exp-achievements list-unstyled mb-3 text-secondary small">
-            <li class="d-flex align-items-start gap-2 mb-1.5">
-              <i class="fa-solid fa-angle-right text-primary mt-1 flex-shrink-0"></i>
-              <span><strong>Desarrollo Full Stack:</strong> Creación de módulos reactivos en Angular y desarrollo de lógica backend segura en PHP / Symfony.</span>
+          <h3 class="pillar-title mb-1">{{ pillar.title }}</h3>
+          <p class="pillar-subtitle mb-3">{{ pillar.subtitle }}</p>
+          <p class="pillar-desc mb-3">{{ pillar.description }}</p>
+          <ul class="pillar-highlights list-unstyled mb-0">
+            {% for item in pillar.highlights|slice:":3" %}
+            <li>
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+              <span>{{ item }}</span>
             </li>
-            <li class="d-flex align-items-start gap-2 mb-1.5">
-              <i class="fa-solid fa-angle-right text-primary mt-1 flex-shrink-0"></i>
-              <span><strong>Optimización DB & APIs:</strong> Diseño de consultas SQL eficientes e integración de servicios RESTful de alto rendimiento.</span>
-            </li>
-            <li class="d-flex align-items-start gap-2 mb-1.5">
-              <i class="fa-solid fa-angle-right text-primary mt-1 flex-shrink-0"></i>
-              <span><strong>Soporte TI & Diagnóstico:</strong> Análisis de incidencias técnicas en entorno de producción y mejora constante de la experiencia de usuario.</span>
-            </li>
+            {% endfor %}
           </ul>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
 
-          <div class="exp-tags">
-            <span>PHP</span>
-            <span>Symfony</span>
-            <span>Angular</span>
-            <span>SQL</span>
-            <span>APIs REST</span>
-            <span>Desarrollo Web</span>
-            <span>Diseño Web</span>
+    <!-- Filterable Technical Ledger -->
+    <div class="skill-ledger reveal mb-5">
+      <div class="skill-ledger-grid">
+        {% for skill in skills %}
+        <div class="skill-spec-card skill-item skill-box" data-category="{{ skill.category }}">
+          <div class="skill-spec-icon" aria-hidden="true">
+            {% if skill.name == 'Django' %}
+              <svg class="skill-svg-icon django-official-logo" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
+              </svg>
+            {% elif skill.name == 'Next.js' %}
+              <svg class="skill-svg-icon" viewBox="0 0 180 180" width="22" height="22" fill="currentColor">
+                <mask id="next-mask-card-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
+                  <circle cx="90" cy="90" r="90" fill="black"/>
+                </mask>
+                <g mask="url(#next-mask-card-{{ forloop.counter }})">
+                  <circle cx="90" cy="90" r="90" fill="currentColor"/>
+                  <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #ffffff)"/>
+                  <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #ffffff)"/>
+                </g>
+              </svg>
+            {% else %}
+              <i class="{{ skill.icon }}"></i>
+            {% endif %}
+          </div>
+          <div class="skill-spec-body">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+              <span class="skill-spec-name">{{ skill.name }}</span>
+              <span class="skill-spec-level">{{ skill.level }}</span>
+            </div>
+            <p class="skill-spec-blurb mb-0">{{ skill.blurb }}</p>
           </div>
         </div>
+        {% endfor %}
       </div>
+    </div>
 
-      <!-- Rol 2: Arcadius Entertainment -->
-      <div class="timeline-item reveal" style="--reveal-i: 1">
-        <div class="timeline-dot"></div>
-        <div class="timeline-content">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <div class="d-flex align-items-center gap-3">
-              <span class="company-badge-icon" aria-hidden="true"><i class="fa-solid fa-gamepad"></i></span>
-              <div>
-                <h3 class="exp-title h5 fw-bold mb-1">Software Engineer</h3>
-                <p class="exp-company text-primary fw-semibold mb-0">Arcadius Entertainment</p>
+    <!-- Whisper-Quiet Dual-Track Marquee Ribbon -->
+    <div class="marquee-band reveal">
+      <div class="marquee-wrapper mb-2">
+        <div class="marquee-track marquee-track-left">
+          <ul class="marquee-content">
+            {% for skill in skills %}
+            <li class="marquee-item" data-category="{{ skill.category }}">
+              <div class="marquee-badge">
+                {% if skill.name == 'Django' %}
+                  <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
+                  </svg>
+                {% elif skill.name == 'Next.js' %}
+                  <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <mask id="next-mask-1-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
+                      <circle cx="90" cy="90" r="90" fill="black"/>
+                    </mask>
+                    <g mask="url(#next-mask-1-{{ forloop.counter }})">
+                      <circle cx="90" cy="90" r="90" fill="currentColor"/>
+                      <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #ffffff)"/>
+                      <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #ffffff)"/>
+                    </g>
+                  </svg>
+                {% else %}
+                  <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
+                {% endif %}
+                <span class="marquee-name">{{ skill.name }}</span>
               </div>
-            </div>
-            <span class="exp-period">Jun 2023 — Dic 2023</span>
-          </div>
-
-          <p class="exp-description text-secondary mb-3">
-            Programación y arquitectura de software para proyectos interactivos y desarrollo en motores gráficos de alta fidelidad.
-          </p>
-
-          <ul class="exp-achievements list-unstyled mb-3 text-secondary small">
-            <li class="d-flex align-items-start gap-2 mb-1.5">
-              <i class="fa-solid fa-angle-right text-primary mt-1 flex-shrink-0"></i>
-              <span><strong>Desarrollo en UE5:</strong> Programación de mecánicas de juego y arquitectura de software en Unreal Engine 5.</span>
             </li>
-            <li class="d-flex align-items-start gap-2 mb-1.5">
-              <i class="fa-solid fa-angle-right text-primary mt-1 flex-shrink-0"></i>
-              <span><strong>Metodología Ágil:</strong> Trabajo colaborativo bajo marco SCRUM para prototipado y cumplimiento de entregables iterativos.</span>
-            </li>
-            <li class="d-flex align-items-start gap-2 mb-1.5">
-              <i class="fa-solid fa-angle-right text-primary mt-1 flex-shrink-0"></i>
-              <span><strong>Optimización 3D:</strong> Estructuración de lógica interactiva y assets 3D orientada a rendimiento en tiempo real.</span>
-            </li>
+            {% endfor %}
           </ul>
+          <ul class="marquee-content" aria-hidden="true">
+            {% for skill in skills %}
+            <li class="marquee-item" data-category="{{ skill.category }}">
+              <div class="marquee-badge">
+                {% if skill.name == 'Django' %}
+                  <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
+                  </svg>
+                {% elif skill.name == 'Next.js' %}
+                  <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <mask id="next-mask-2-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
+                      <circle cx="90" cy="90" r="90" fill="black"/>
+                    </mask>
+                    <g mask="url(#next-mask-2-{{ forloop.counter }})">
+                      <circle cx="90" cy="90" r="90" fill="currentColor"/>
+                      <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #ffffff)"/>
+                      <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #ffffff)"/>
+                    </g>
+                  </svg>
+                {% else %}
+                  <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
+                {% endif %}
+                <span class="marquee-name">{{ skill.name }}</span>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
 
-          <div class="exp-tags">
-            <span>Unreal Engine 5</span>
-            <span>SCRUM</span>
-            <span>Arquitectura de Software</span>
-            <span>Modelo 3D</span>
-          </div>
+      <div class="marquee-wrapper">
+        <div class="marquee-track marquee-track-right">
+          <ul class="marquee-content">
+            {% for skill in skills reversed %}
+            <li class="marquee-item" data-category="{{ skill.category }}">
+              <div class="marquee-badge">
+                {% if skill.name == 'Django' %}
+                  <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
+                  </svg>
+                {% elif skill.name == 'Next.js' %}
+                  <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <mask id="next-mask-3-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
+                      <circle cx="90" cy="90" r="90" fill="black"/>
+                    </mask>
+                    <g mask="url(#next-mask-3-{{ forloop.counter }})">
+                      <circle cx="90" cy="90" r="90" fill="currentColor"/>
+                      <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #ffffff)"/>
+                      <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #ffffff)"/>
+                    </g>
+                  </svg>
+                {% else %}
+                  <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
+                {% endif %}
+                <span class="marquee-name">{{ skill.name }}</span>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+          <ul class="marquee-content" aria-hidden="true">
+            {% for skill in skills reversed %}
+            <li class="marquee-item" data-category="{{ skill.category }}">
+              <div class="marquee-badge">
+                {% if skill.name == 'Django' %}
+                  <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
+                  </svg>
+                {% elif skill.name == 'Next.js' %}
+                  <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <mask id="next-mask-4-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
+                      <circle cx="90" cy="90" r="90" fill="black"/>
+                    </mask>
+                    <g mask="url(#next-mask-4-{{ forloop.counter }})">
+                      <circle cx="90" cy="90" r="90" fill="currentColor"/>
+                      <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #ffffff)"/>
+                      <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #ffffff)"/>
+                    </g>
+                  </svg>
+                {% else %}
+                  <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
+                {% endif %}
+                <span class="marquee-name">{{ skill.name }}</span>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="skills" class="section">
-  <div class="container">
-    <div class="text-center mb-5 reveal">
-      <p class="eyebrow mb-2">Stack Tecnológico</p>
-      <h2 class="section-title fw-bold mb-2">Habilidades</h2>
-      <p class="text-secondary mb-0">Lenguajes, frameworks y herramientas con los que desarrollo soluciones de alto impacto.</p>
-    </div>
-
-    <!-- Ticker Infinito - Fila 1 (Desplazamiento a la izquierda) -->
-    <div class="marquee-wrapper mb-4 reveal">
-      <div class="marquee-track marquee-track-left">
-        <ul class="marquee-content">
-          {% for skill in skills %}
-          <li class="marquee-item" data-category="{{ skill.category }}">
-            <div class="marquee-badge">
-              {% if skill.name == 'Django' %}
-                <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
-                </svg>
-              {% elif skill.name == 'Next.js' %}
-                <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <mask id="next-mask-1-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
-                    <circle cx="90" cy="90" r="90" fill="black"/>
-                  </mask>
-                  <g mask="url(#next-mask-1-{{ forloop.counter }})">
-                    <circle cx="90" cy="90" r="90" fill="currentColor"/>
-                    <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #0f172a)"/>
-                    <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #0f172a)"/>
-                  </g>
-                </svg>
-              {% else %}
-                <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
-              {% endif %}
-              <span class="marquee-name">{{ skill.name }}</span>
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-        <ul class="marquee-content" aria-hidden="true">
-          {% for skill in skills %}
-          <li class="marquee-item" data-category="{{ skill.category }}">
-            <div class="marquee-badge">
-              {% if skill.name == 'Django' %}
-                <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
-                </svg>
-              {% elif skill.name == 'Next.js' %}
-                <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <mask id="next-mask-2-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
-                    <circle cx="90" cy="90" r="90" fill="black"/>
-                  </mask>
-                  <g mask="url(#next-mask-2-{{ forloop.counter }})">
-                    <circle cx="90" cy="90" r="90" fill="currentColor"/>
-                    <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #0f172a)"/>
-                    <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #0f172a)"/>
-                  </g>
-                </svg>
-              {% else %}
-                <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
-              {% endif %}
-              <span class="marquee-name">{{ skill.name }}</span>
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-
-    <!-- Ticker Infinito - Fila 2 (Desplazamiento a la derecha / inverso) -->
-    <div class="marquee-wrapper mb-5 reveal">
-      <div class="marquee-track marquee-track-right">
-        <ul class="marquee-content">
-          {% for skill in skills reversed %}
-          <li class="marquee-item" data-category="{{ skill.category }}">
-            <div class="marquee-badge">
-              {% if skill.name == 'Django' %}
-                <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
-                </svg>
-              {% elif skill.name == 'Next.js' %}
-                <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <mask id="next-mask-3-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
-                    <circle cx="90" cy="90" r="90" fill="black"/>
-                  </mask>
-                  <g mask="url(#next-mask-3-{{ forloop.counter }})">
-                    <circle cx="90" cy="90" r="90" fill="currentColor"/>
-                    <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #0f172a)"/>
-                    <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #0f172a)"/>
-                  </g>
-                </svg>
-              {% else %}
-                <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
-              {% endif %}
-              <span class="marquee-name">{{ skill.name }}</span>
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-        <ul class="marquee-content" aria-hidden="true">
-          {% for skill in skills reversed %}
-          <li class="marquee-item" data-category="{{ skill.category }}">
-            <div class="marquee-badge">
-              {% if skill.name == 'Django' %}
-                <svg class="marquee-icon marquee-icon-svg django-official-logo" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .841-.077 1.35-.23zm7.042-3.149h3.924v11.75c0 4.154-1.886 6.257-5.759 6.257-.968 0-2.039-.178-3.033-.484l.586-3.211c.714.23 1.453.357 2.166.357 2.09 0 2.116-1.503 2.116-3.058V5.994zM18.188 0h3.924v3.95h-3.924V0z"/>
-                </svg>
-              {% elif skill.name == 'Next.js' %}
-                <svg class="marquee-icon marquee-icon-svg" viewBox="0 0 180 180" width="28" height="28" fill="currentColor" aria-hidden="true">
-                  <mask id="next-mask-4-{{ forloop.counter }}" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
-                    <circle cx="90" cy="90" r="90" fill="black"/>
-                  </mask>
-                  <g mask="url(#next-mask-4-{{ forloop.counter }})">
-                    <circle cx="90" cy="90" r="90" fill="currentColor"/>
-                    <path d="M149.508 157.52L69.142 54H54V126H67.08V70.7411L136.216 160.038C140.978 159.39 145.438 158.547 149.508 157.52Z" fill="var(--surface-color, #0f172a)"/>
-                    <rect x="115" y="54" width="13" height="72" fill="var(--surface-color, #0f172a)"/>
-                  </g>
-                </svg>
-              {% else %}
-                <i class="{{ skill.icon }} marquee-icon" aria-hidden="true"></i>
-              {% endif %}
-              <span class="marquee-name">{{ skill.name }}</span>
-            </div>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-
   </div>
 </section>
 
 <section id="proyectos" class="section">
   <div class="container">
-    <div class="text-center mb-5 reveal">
-      <p class="eyebrow mb-2">Portafolio</p>
-      <h2 class="section-title fw-bold mb-2">Proyectos</h2>
-      <p class="text-secondary mb-0">Algunos trabajos destacados.</p>
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-5 reveal">
+      <div>
+        <p class="eyebrow mb-2">Portafolio</p>
+        <h2 class="section-title mb-2">Proyectos Seleccionados</h2>
+        <p class="section-subtitle mb-0">Soluciones diseñadas y llevadas a producción.</p>
+      </div>
+      <a class="editorial-link" href="{% url 'blog:posts' %}">
+        Ver todos los trabajos <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
     </div>
 
-    <div class="row g-4 justify-content-center">
+    {% if projects|length == 1 %}
       {% for project in projects %}
-      <div class="col-sm-6 col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0 }}">
-        <div class="card card-project h-100 border-0 w-100 position-relative overflow-hidden rounded-4">
-          <div class="project-img-wrapper w-100 h-100">
-            <img src="{{ project.image.url }}" class="card-project-img w-100 h-100" alt="{{ project.title }}" loading="lazy">
+      <article class="project-featured-card reveal">
+        <div class="row g-0 align-items-stretch">
+          <div class="col-lg-7">
+            <a href="{% url 'project_detail' project.pk %}" class="project-featured-media d-block h-100">
+              <img src="{{ project.image.url }}" class="card-project-img" alt="{{ project.title }}" loading="lazy">
+            </a>
           </div>
+          <div class="col-lg-5 d-flex flex-column justify-content-between p-4 p-lg-5">
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                <span class="badge-date">
+                  <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>{{ project.date|date:'M Y' }}
+                </span>
+                <span class="project-kind-tag">Caso destacado</span>
+              </div>
 
-          <div class="project-overlay">
-            <div class="project-overlay-header d-flex justify-content-between align-items-center mb-2">
-              <span class="project-overlay-date badge bg-white bg-opacity-10 text-white font-monospace">
-                <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>{{ project.date|date:'M Y' }}
-              </span>
-            </div>
-
-            <div class="project-overlay-body">
-              <h3 class="h5 fw-bold text-white mb-2">{{ project.title }}</h3>
-              <p class="project-overlay-desc text-white-50 small mb-3">{{ project.description }}</p>
+              <h3 class="project-featured-title mb-3">
+                <a href="{% url 'project_detail' project.pk %}">{{ project.title }}</a>
+              </h3>
+              <p class="project-featured-desc mb-4">{{ project.description }}</p>
 
               {% if project.technology_list %}
-              <div class="exp-tags project-overlay-tags d-flex flex-wrap gap-1 mb-3">
+              <div class="exp-tags mb-4">
                 {% for tech in project.technology_list %}
-                <span class="project-tag-pill">{{ tech }}</span>
+                <span>{{ tech }}</span>
                 {% endfor %}
               </div>
               {% endif %}
             </div>
 
-            <div class="project-overlay-footer d-flex gap-2">
-              <a href="{% url 'project_detail' project.pk %}" class="btn btn-primary btn-sm rounded-pill flex-grow-1">
-                <i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i> Detalle
+            <div class="d-flex flex-wrap gap-2 pt-3 border-top border-subtle">
+              <a href="{% url 'project_detail' project.pk %}" class="btn btn-cta-primary btn-sm">
+                Ver detalle <i class="fa-solid fa-arrow-right ms-2 btn-icon-transition" aria-hidden="true"></i>
               </a>
               {% if project.url %}
-              <a href="{{ project.url }}" class="btn btn-outline-light btn-sm rounded-pill flex-grow-1" target="_blank" rel="noreferrer">
-                <i class="fa-solid fa-arrow-up-right-from-square me-1" aria-hidden="true"></i> Ver online
+              <a href="{{ project.url }}" class="btn btn-cta-secondary btn-sm" target="_blank" rel="noreferrer">
+                Ver online <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
               </a>
               {% endif %}
             </div>
           </div>
         </div>
+      </article>
+      {% endfor %}
+    {% else %}
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4 d-flex reveal" style="--reveal-i: {{ forloop.counter0 }}">
+        <article class="card card-project h-100 w-100">
+          <a href="{% url 'project_detail' project.pk %}" class="project-media-frame">
+            <img src="{{ project.image.url }}" class="card-project-img" alt="{{ project.title }}" loading="lazy">
+          </a>
+
+          <div class="project-card-body d-flex flex-column flex-grow-1 p-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+              <span class="badge-date">
+                <i class="fa-regular fa-calendar me-1" aria-hidden="true"></i>{{ project.date|date:'M Y' }}
+              </span>
+            </div>
+
+            <h3 class="project-card-title mb-2">
+              <a href="{% url 'project_detail' project.pk %}">{{ project.title }}</a>
+            </h3>
+            <p class="project-card-desc mb-3 flex-grow-1">{{ project.description }}</p>
+
+            {% if project.technology_list %}
+            <div class="exp-tags mb-4">
+              {% for tech in project.technology_list %}
+              <span>{{ tech }}</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="d-flex gap-2 pt-3 border-top border-subtle">
+              <a href="{% url 'project_detail' project.pk %}" class="btn btn-cta-primary btn-sm flex-grow-1">
+                Detalle <i class="fa-solid fa-arrow-right ms-1 btn-icon-transition" aria-hidden="true"></i>
+              </a>
+              {% if project.url %}
+              <a href="{{ project.url }}" class="btn btn-cta-secondary btn-sm flex-grow-1" target="_blank" rel="noreferrer">
+                Ver online <i class="fa-solid fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="empty-state-box text-center p-5">
+          <p class="eyebrow mb-2">Próximamente</p>
+          <p class="text-secondary mb-0">Nuevos proyectos estarán publicados aquí muy pronto.</p>
+        </div>
       </div>
       {% endfor %}
     </div>
+    {% endif %}
   </div>
 </section>
 
-<section id="contacto" class="section position-relative">
+<section id="contacto" class="section section-bordered position-relative">
   <div class="container">
-    <div class="p-4 p-md-5 contact-glass-card reveal">
-      <div class="row g-5 align-items-center">
-        <div class="col-lg-5">
-          <p class="eyebrow mb-2">Contacto Directo</p>
-          <h2 class="fw-bold mb-3 section-title">¿Hablamos?</h2>
-          <p class="text-secondary mb-4">
-            Si tienes una propuesta de trabajo, un proyecto en mente o quieres discutir oportunidades de desarrollo Full Stack,
-            {% if contact_form_enabled %}envía un mensaje o escríbeme directamente.{% else %}escríbeme directamente.{% endif %}
-          </p>
+    <div class="contact-folio reveal">
+      <div class="row g-5 align-items-stretch">
+        <div class="col-lg-5 d-flex flex-column justify-content-between">
+          <div>
+            <p class="eyebrow mb-2">Contacto Directo</p>
+            <h2 class="section-title mb-3">¿Hablamos?</h2>
+            <p class="section-subtitle mb-4">
+              Si tienes una propuesta laboral, un proyecto web en mente o buscas apoyo en desarrollo Full Stack,
+              {% if contact_form_enabled %}envía un mensaje o escríbeme directamente.{% else %}escríbeme directamente.{% endif %}
+            </p>
 
-          <div class="d-flex flex-column gap-3 mb-4">
-            <!-- Direct Email Badge Card -->
-            <a class="contact-method-card d-flex align-items-center gap-3 p-3 rounded-4 text-decoration-none" href="mailto:contacto@josecalleja.dev">
-              <div class="contact-icon-box flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center">
-                <i class="fa-regular fa-envelope"></i>
-              </div>
-              <div class="overflow-hidden">
-                <span class="d-block text-uppercase font-monospace text-muted small fw-bold">Correo Electrónico</span>
-                <span class="d-block text-body fw-bold font-monospace text-truncate">contacto@josecalleja.dev</span>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square ms-auto text-muted small"></i>
-            </a>
+            <div class="d-flex flex-column gap-3 mb-4">
+              <a class="contact-method-card d-flex align-items-center gap-3 p-3 text-decoration-none" href="mailto:contacto@josecalleja.dev">
+                <div class="contact-icon-box flex-shrink-0 d-flex align-items-center justify-content-center">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                </div>
+                <div class="overflow-hidden">
+                  <span class="contact-method-label d-block">Correo Electrónico</span>
+                  <span class="contact-method-value d-block text-truncate">contacto@josecalleja.dev</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square ms-auto contact-method-arrow" aria-hidden="true"></i>
+              </a>
 
-            <!-- LinkedIn Quick Link -->
-            <a class="contact-method-card d-flex align-items-center gap-3 p-3 rounded-4 text-decoration-none" href="https://www.linkedin.com/in/jose-calleja-24a45923a/" target="_blank" rel="noreferrer">
-              <div class="contact-icon-box flex-shrink-0 rounded-circle d-flex align-items-center justify-content-center">
-                <i class="fa-brands fa-linkedin-in"></i>
-              </div>
-              <div class="overflow-hidden">
-                <span class="d-block text-uppercase font-monospace text-muted small fw-bold">LinkedIn</span>
-                <span class="d-block text-body fw-bold text-truncate">in/jose-calleja</span>
-              </div>
-              <i class="fa-solid fa-arrow-up-right-from-square ms-auto text-muted small"></i>
-            </a>
+              <a class="contact-method-card d-flex align-items-center gap-3 p-3 text-decoration-none" href="https://www.linkedin.com/in/jose-calleja-24a45923a/" target="_blank" rel="noreferrer">
+                <div class="contact-icon-box flex-shrink-0 d-flex align-items-center justify-content-center">
+                  <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                </div>
+                <div class="overflow-hidden">
+                  <span class="contact-method-label d-block">LinkedIn</span>
+                  <span class="contact-method-value d-block text-truncate">in/jose-calleja</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square ms-auto contact-method-arrow" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
 
-          <div class="d-flex align-items-center gap-2">
-            <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle font-monospace py-2 px-3 small">
-              <span class="status-dot-sm me-1" aria-hidden="true"></span> Respuesta en menos de 24 horas
+          <div>
+            <span class="response-sla-pill">
+              <span class="status-dot-sm me-2" aria-hidden="true"></span>Respuesta habitual en menos de 24 horas
             </span>
           </div>
         </div>
 
         <div class="col-lg-7">
           {% if contact_form_enabled %}
-          <form method="post" action="{% url 'contact' %}" class="form-modern">
+          <form method="post" action="{% url 'contact' %}" class="form-modern contact-form-panel">
             {% csrf_token %}
             <div class="row g-4">
               <div class="col-md-6">
@@ -431,19 +595,19 @@
                 </div>
               </div>
               <div class="col-12 mt-4">
-                <button type="submit" class="btn btn-cta-primary btn-lg w-100 shadow-sm py-3 fw-bold">
-                  <i class="fa-regular fa-paper-plane me-2 btn-icon-transition"></i> Enviar mensaje
+                <button type="submit" class="btn btn-cta-primary btn-lg w-100 py-3">
+                  <i class="fa-regular fa-paper-plane me-2 btn-icon-transition" aria-hidden="true"></i> Enviar mensaje
                 </button>
               </div>
             </div>
           </form>
           {% else %}
-          <div class="contact-unavailable h-100 d-flex flex-column justify-content-center p-4 p-md-5 rounded-4">
+          <div class="contact-unavailable h-100 d-flex flex-column justify-content-center p-4 p-md-5">
             <span class="contact-unavailable-icon mb-4" aria-hidden="true">
               <i class="fa-regular fa-envelope"></i>
             </span>
             <p class="eyebrow mb-2">Contacto directo</p>
-            <h3 class="h4 fw-bold mb-3">Escríbeme por correo</h3>
+            <h3 class="h4 mb-3">Escríbeme por correo</h3>
             <p class="text-secondary mb-4">
               El formulario está temporalmente pausado. Puedes contactarme directamente y te responderé lo antes posible.
             </p>
@@ -457,9 +621,5 @@
     </div>
   </div>
 </section>
-
-
-
-
 
 {% endblock %}
