@@ -1,0 +1,608 @@
+{% extends 'services/layout.html' %}
+
+{% block content %}
+<section id="inicio" class="services-hero">
+  <div class="services-shell hero-grid">
+    <div class="hero-copy">
+      <h1>Una web para que tus clientes vean tus servicios y te escriban por WhatsApp</h1>
+      <p class="hero-lead">Dejo la página de tu negocio en Chile lista y publicada para que te encuentren desde el celular, revisen lo que ofreces y te contacten directo. Puedes sumar una mantención mensual opcional o agregar más funciones cuando lo necesites.</p>
+      <div class="hero-actions">
+        <a class="button button-primary button-large" href="#contacto">
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg>
+          Cotizar por correo
+        </a>
+        <a class="button button-secondary button-large" href="#servicios">
+          Armar mi consulta
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5v11"/><path d="m5.75 11.25 4.25 4.25 4.25-4.25"/></svg>
+        </a>
+      </div>
+      <ul class="hero-facts" aria-label="Resumen rápido">
+        <li>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+          Puesta en marcha clara
+        </li>
+        <li>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+          Mantención mensual opcional
+        </li>
+        <li>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+          Alcance y precio referencial
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-stage" data-phone-preview aria-label="Simulador interactivo ilustrativo en celular">
+      <div class="sim-controls">
+        <div class="sim-presets" role="group" aria-label="Rubros ilustrativos para probar">
+          {% for preset in preview_presets %}
+          <button
+            type="button"
+            class="sim-preset-btn{% if forloop.first %} is-active{% endif %}"
+            data-sim-preset="{{ preset.id }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+          >{{ preset.tab_label }}</button>
+          {% endfor %}
+        </div>
+        <label class="sim-name-field">
+          <span class="visually-hidden">Escribe el nombre de tu negocio para verlo en la vista previa</span>
+          <input
+            type="text"
+            class="sim-name-input"
+            maxlength="42"
+            placeholder="Prueba con el nombre de tu negocio…"
+            autocomplete="off"
+            data-sim-name
+          >
+        </label>
+      </div>
+
+      <div class="phone-mockup">
+        <div class="phone-chrome">
+          <span class="phone-pill">Ejemplo ilustrativo · Vista en celular</span>
+          <span class="phone-url" data-sim-domain>tallerbicis.cl</span>
+        </div>
+
+        <div class="phone-screen">
+          <div class="phone-shop-header">
+            <div class="phone-shop-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17"/><path d="M8 14h4"/><path d="M8 16.8h8"/></svg>
+            </div>
+            <div class="phone-shop-info">
+              <p class="phone-shop-title" data-sim-title>Taller de Bicicletas de Barrio</p>
+              <p class="phone-shop-meta" data-sim-meta>Servicios, horarios y ubicación en Google Maps</p>
+            </div>
+          </div>
+
+          <p class="phone-prompt">Toca un servicio para simular la consulta de un cliente:</p>
+
+          <div class="phone-services" role="group" aria-label="Servicios de ejemplo" data-sim-services>
+            {% with first_preset=preview_presets.0 %}
+              {% for svc in first_preset.services %}
+              <button type="button" class="phone-service-item{% if forloop.first %} is-active{% endif %}" data-preview-service="{{ svc.name }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                <span>{{ svc.name }}</span>
+                <span class="phone-service-tag">{{ svc.tag }}</span>
+              </button>
+              {% endfor %}
+            {% endwith %}
+          </div>
+
+          <div class="phone-message-preview" aria-live="polite">
+            <span class="phone-message-label">Mensaje que recibe el negocio en su WhatsApp</span>
+            <p data-preview-output>«Hola, vi Taller de Bicicletas de Barrio por el QR y quiero consultar por: Mantención general.»</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-card" aria-hidden="true">
+        <svg class="qr-glyph" viewBox="0 0 44 44" fill="none">
+          <rect x="2" y="2" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="3"/>
+          <rect x="6.5" y="6.5" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="28" y="2" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="3"/>
+          <rect x="32.5" y="6.5" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="2" y="28" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="3"/>
+          <rect x="6.5" y="32.5" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="20" y="20" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="28" y="20" width="5" height="5" rx="1" fill="currentColor"/>
+          <rect x="36" y="20" width="6" height="5" rx="1" fill="currentColor"/>
+          <rect x="20" y="28" width="5" height="6" rx="1" fill="currentColor"/>
+          <rect x="28" y="28" width="6" height="5" rx="1" fill="currentColor"/>
+          <rect x="36" y="29" width="6" height="5" rx="1" fill="currentColor"/>
+          <rect x="20" y="37" width="10" height="5" rx="1" fill="currentColor"/>
+          <rect x="34" y="37" width="8" height="5" rx="1" fill="currentColor"/>
+        </svg>
+        <div class="qr-card-copy">
+          <strong data-sim-qr-hint>Código QR en el taller</strong>
+          <span>Tus clientes abren esta vista directo en su celular</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="services-section services-section-surface" data-nav-section="servicios">
+  <div class="services-shell">
+    <div class="section-header-split service-reveal">
+      <h2>Empieza con tu puesta en marcha y suma mantención solo si la necesitas.</h2>
+      <p>Partimos publicando tu web para mostrar tus servicios y recibir consultas. Puedes seleccionar abajo qué necesitas y llevar ese resumen directo a tu consulta.</p>
+    </div>
+
+    {% for service in service_offers %}
+      {% if service.featured %}
+      <article class="offer-hero-card service-reveal" data-offer-card="{{ service.slug }}">
+        <div class="offer-hero-main">
+          <div class="offer-hero-meta">
+            {% if service.label %}<span class="pill-badge pill-badge-cobalt">{{ service.label }}</span>{% endif %}
+            <span class="offer-hero-hint">Punto de partida para negocios</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p class="service-price service-price-large">{{ service.price }}</p>
+          <p class="offer-hero-description">{{ service.description }}</p>
+          <div class="offer-hero-actions">
+            <button
+              type="button"
+              class="button button-primary"
+              data-select-offer="{{ service.slug }}"
+              data-offer-title="{{ service.title }}"
+              data-offer-price="{{ service.price }}"
+              data-offer-form-value="{{ service.form_value }}"
+              aria-pressed="false"
+            >
+              <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="select-plus" d="M10 4.5v11M4.5 10h11"/><path class="select-check" d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+              <span data-select-label>Elegir esta opción</span>
+            </button>
+            {% if contact_form_enabled %}
+              <a class="button button-secondary" href="#contacto" data-quick-quote="{{ service.slug }}">
+                Cotizar por correo
+                <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11.25 5.75 4.25 4.25-4.25 4.25"/></svg>
+              </a>
+            {% else %}
+              <a class="button button-secondary" href="{{ service.mailto_url }}">
+                Cotizar por correo
+                <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="offer-hero-includes">
+          <p class="includes-heading">Qué incluye la puesta en marcha</p>
+          <ul class="check-list">
+            {% for item in service.includes %}
+            <li>
+              <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endif %}
+    {% endfor %}
+
+    <div class="service-secondary-grid">
+      {% for service in service_offers %}
+        {% if not service.featured %}
+        <article class="service-card service-reveal" style="--reveal-delay: {{ forloop.counter0 }}60ms" data-offer-card="{{ service.slug }}">
+          <div class="service-card-top">
+            <h3>{{ service.title }}</h3>
+            <p class="service-price">{{ service.price }}</p>
+          </div>
+          <p class="service-description">{{ service.description }}</p>
+          <ul class="check-list">
+            {% for item in service.includes %}
+            <li>
+              <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+              <span>{{ item }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          <div class="service-card-actions">
+            <button
+              type="button"
+              class="button button-secondary service-select-btn"
+              data-select-offer="{{ service.slug }}"
+              data-offer-title="{{ service.title }}"
+              data-offer-price="{{ service.price }}"
+              data-offer-form-value="{{ service.form_value }}"
+              aria-pressed="false"
+            >
+              <span data-select-label>Elegir esta opción</span>
+            </button>
+            {% if contact_form_enabled %}
+              <a class="text-link" href="#contacto" data-quick-quote="{{ service.slug }}">
+                Cotizar por correo
+                <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11.25 5.75 4.25 4.25-4.25 4.25"/></svg>
+              </a>
+            {% else %}
+              <a class="text-link" href="{{ service.mailto_url }}">
+                Cotizar por correo
+                <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="offer-breakdown service-reveal" aria-label="Resumen de qué incluye cada parte y qué se cotiza aparte">
+      {% for item in offer_breakdown %}
+      <article class="offer-breakdown-item">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+        {% if item.link_href %}
+          <a class="text-link" href="{{ item.link_href }}">
+            {{ item.link_label }}
+            <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.5v11"/><path d="m5.75 11.25 4.25 4.25 4.25-4.25"/></svg>
+          </a>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="services-section services-section-canvas">
+  <div class="services-shell capability-layout">
+    <div class="section-heading service-reveal">
+      <h2>Qué se cotiza aparte cuando tu negocio crece.</h2>
+      <p>No tienes que partir con un proyecto grande. Marca las funcionalidades que te gustaría sumar o cotizar aparte y se agregarán automáticamente a tu resumen de consulta.</p>
+      <p class="capability-status" aria-live="polite" data-extras-status>Ninguna funcionalidad adicional marcada aún.</p>
+    </div>
+    <div class="capability-list service-reveal" role="group" aria-label="Funcionalidades adicionales para cotizar aparte">
+      {% for capability in capabilities %}
+      <button type="button" class="capability-chip" data-toggle-extra="{{ capability }}" aria-pressed="false">
+        <svg class="chip-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="chip-plus" d="M8 3.5v9M3.5 8h9"/><path class="chip-check" d="m3.5 8.5 3 3 6-6.5"/></svg>
+        <span>{{ capability }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="mantencion" class="services-section services-section-ink" data-nav-section="mantencion">
+  <div class="services-shell">
+    <div class="section-header-split section-header-light service-reveal">
+      <h2>Mantención mensual opcional para no preocuparte por lo técnico.</h2>
+      <p>No es obligatoria. Puedes quedarte solo con la puesta en marcha o marcar un plan mensual para incluirlo en tu consulta.</p>
+    </div>
+
+    <div class="maintenance-mode-bar service-reveal">
+      <button
+        type="button"
+        class="maintenance-none-btn is-selected"
+        data-select-maintenance="none"
+        data-maintenance-name="Sin mantención mensual"
+        data-maintenance-price=""
+        aria-pressed="true"
+      >
+        <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+        <span>Solo puesta en marcha (sin mantención mensual)</span>
+      </button>
+      <span class="maintenance-mode-hint" data-maintenance-status>Opcional · Seleccionado: sin mantención mensual</span>
+    </div>
+
+    <div class="maintenance-grid">
+      {% for plan in maintenance_plans %}
+      <article class="maintenance-card service-reveal{% if plan.recommended %} maintenance-card-recommended{% endif %}" style="--reveal-delay: {{ forloop.counter0 }}60ms" data-maintenance-card="{{ plan.slug }}">
+        <div class="maintenance-card-head">
+          <h3>{{ plan.name }}</h3>
+          {% if plan.recommended %}<span class="pill-badge pill-badge-amber">Recomendado</span>{% endif %}
+        </div>
+        <p class="maintenance-price">{{ plan.price }} <span>{{ plan.period }}</span></p>
+        <ul class="check-list check-list-light">
+          {% for item in plan.items %}
+          <li>
+            <svg class="check-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+            <span>{{ item }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <button
+          type="button"
+          class="maintenance-select-btn"
+          data-select-maintenance="{{ plan.slug }}"
+          data-maintenance-name="{{ plan.name }}"
+          data-maintenance-price="{{ plan.price }} {{ plan.period }}"
+          aria-pressed="false"
+        >
+          <span data-maintenance-btn-label>Agregar a mi consulta</span>
+        </button>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="maintenance-note">La mantención mensual es opcional. Las nuevas funcionalidades o modificaciones mayores se cotizan por separado.</p>
+  </div>
+</section>
+
+<section id="proceso" class="services-section services-section-surface" data-nav-section="proceso">
+  <div class="services-shell">
+    <div class="section-heading service-reveal">
+      <h2>Un proceso simple, con decisiones visibles en cada etapa.</h2>
+      <p>Toca cualquier etapa para ver qué revisamos juntos en ese paso.</p>
+    </div>
+    <ol class="process-list" data-process-explorer>
+      {% for step in process_steps %}
+      <li class="process-step service-reveal" style="--reveal-delay: {{ forloop.counter0 }}50ms">
+        <button
+          type="button"
+          class="process-step-btn{% if forloop.first %} is-active{% endif %}"
+          data-process-step="{{ forloop.counter0 }}"
+          data-process-title="{{ step.number }} · {{ step.title }}"
+          data-process-detail="{{ step.detail }}"
+          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+        >
+          <span class="process-number">{{ step.number }}</span>
+          <span class="process-body">
+            <strong>{{ step.title }}</strong>
+            <span>{{ step.description }}</span>
+          </span>
+        </button>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="process-detail-panel service-reveal" aria-live="polite" data-process-panel>
+      <div class="process-detail-copy">
+        <strong data-process-panel-title>01 · {{ process_steps.0.title }}</strong>
+        <p data-process-panel-text>{{ process_steps.0.detail }}</p>
+      </div>
+      <div class="process-detail-nav">
+        <button type="button" class="step-nav-btn" data-process-prev aria-label="Etapa anterior">
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10h-11"/><path d="M8.75 5.75 4.5 10l4.25 4.25"/></svg>
+        </button>
+        <button type="button" class="step-nav-btn" data-process-next aria-label="Siguiente etapa">
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11.25 5.75 4.25 4.25-4.25 4.25"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos" class="services-section services-section-canvas" data-nav-section="proyectos">
+  <div class="services-shell">
+    <div class="section-header-split service-reveal">
+      <h2>Experiencia real en producción y un ejemplo práctico para negocio local.</h2>
+      <p>Aquí puedes ver tanto trabajo real en una plataforma de turismo y reservas en Chile como un ejemplo ilustrativo de cómo una web simple convierte visitas en consultas.</p>
+    </div>
+    {% if case_studies %}
+      <div class="case-study-stack">
+        {% for case in case_studies %}
+        <article class="case-study service-reveal{% if case.is_illustrative %} case-study-illustrative{% else %} case-study-real{% endif %}" style="--reveal-delay: {{ forloop.counter0 }}60ms">
+          {% if case.image %}<img src="{{ case.image }}" alt="{{ case.name }}" loading="lazy">{% endif %}
+          <div class="case-study-body case-study-body-split" {% if case.flow_scenes %}data-case-walkthrough{% endif %}>
+            <div class="case-study-summary">
+              <div class="case-meta">
+                {% if case.badge %}
+                  <span class="pill-badge{% if case.is_illustrative %} pill-badge-illustrative{% else %} pill-badge-cobalt{% endif %}">{{ case.badge }}</span>
+                {% endif %}
+                <span class="case-type">{{ case.type }}</span>
+              </div>
+              <h3>{{ case.name }}</h3>
+              <p class="case-description">{{ case.description }}</p>
+
+              {% if case.flow_scenes %}
+              <div class="case-flow" role="group" aria-label="Recorrido interactivo del cliente en este ejemplo">
+                {% for scene in case.flow_scenes %}
+                <button
+                  type="button"
+                  class="case-flow-btn{% if forloop.first %} is-active{% endif %}"
+                  data-case-step="{{ forloop.counter0 }}"
+                  data-scene-step="Paso {{ scene.step }} de {{ case.flow_scenes|length }}"
+                  data-scene-title="{{ scene.title }}"
+                  data-scene-caption="{{ scene.caption }}"
+                  data-scene-summary="{{ scene.summary }}"
+                  aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  <span class="case-flow-num">{{ scene.step }}</span>
+                  <span>{{ scene.title }}</span>
+                </button>
+                {% endfor %}
+              </div>
+
+              <div class="case-stage-card" aria-live="polite" data-case-stage>
+                <div class="case-stage-top">
+                  <span class="case-stage-step" data-stage-step>Paso 1 de {{ case.flow_scenes|length }}</span>
+                  <div class="case-stage-arrows">
+                    <button type="button" class="step-nav-btn step-nav-btn-sm" data-case-prev aria-label="Paso anterior del ejemplo">
+                      <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 10h-11"/><path d="M8.75 5.75 4.5 10l4.25 4.25"/></svg>
+                    </button>
+                    <button type="button" class="step-nav-btn step-nav-btn-sm" data-case-next aria-label="Siguiente paso del ejemplo">
+                      <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11.25 5.75 4.25 4.25-4.25 4.25"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <strong data-stage-title>{{ case.flow_scenes.0.title }}</strong>
+                <p class="case-stage-caption" data-stage-caption>{{ case.flow_scenes.0.caption }}</p>
+                <p class="case-stage-summary" data-stage-summary>{{ case.flow_scenes.0.summary }}</p>
+              </div>
+              {% elif case.flow %}
+              <ol class="case-flow" aria-label="Recorrido del cliente en este ejemplo">
+                {% for step in case.flow %}
+                  <li class="case-flow-static">
+                    <span class="case-flow-num">{{ forloop.counter }}</span>
+                    <span>{{ step }}</span>
+                  </li>
+                {% endfor %}
+              </ol>
+              {% endif %}
+
+              {% if case.note %}
+                <p class="case-note">{{ case.note }}</p>
+              {% endif %}
+
+              {% if case.demo_url %}
+                <a class="button button-secondary case-demo-link" href="{{ case.demo_url }}" target="_blank" rel="noopener noreferrer">
+                  {{ case.demo_label|default:'Ver demo' }}
+                  <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg>
+                </a>
+              {% elif case.url %}
+                <a class="text-link" href="{{ case.url }}" target="_blank" rel="noopener noreferrer">
+                  Ver detalles
+                  <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg>
+                </a>
+              {% endif %}
+            </div>
+
+            <div class="case-study-specs">
+              {% if case.details %}
+              <dl>
+                {% for detail in case.details %}
+                  <div><dt>{{ detail.label }}</dt><dd>{{ detail.text }}</dd></div>
+                {% endfor %}
+              </dl>
+              {% elif case.problem or case.solution or case.result %}
+              <dl>
+                {% if case.problem %}<div><dt>Problema</dt><dd>{{ case.problem }}</dd></div>{% endif %}
+                {% if case.solution %}<div><dt>Solución</dt><dd>{{ case.solution }}</dd></div>{% endif %}
+                {% if case.result %}<div><dt>Resultado</dt><dd>{{ case.result }}</dd></div>{% endif %}
+              </dl>
+              {% endif %}
+
+              {% if case.technologies %}
+                <p class="case-technologies"><strong>Tecnologías:</strong> {{ case.technologies|join:', ' }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="sobre-mi" class="services-section services-section-surface" data-nav-section="sobre-mi">
+  <div class="services-shell about-layout">
+    <div class="about-mark service-reveal" aria-hidden="true">
+      <span>JC<small>.</small></span>
+    </div>
+    <div class="about-copy service-reveal">
+      <h2>Desarrollo pensando en el trabajo que habrá después de publicar.</h2>
+      <p>Soy José Calleja, Analista Programador y desarrollador Full Stack.</p>
+      <p>Trabajo desarrollando soluciones web, plataformas, integraciones y herramientas orientadas a resolver necesidades reales de empresas y negocios.</p>
+      <p>Tengo experiencia trabajando en producción dentro de una plataforma de turismo y reservas en Chile, abarcando interfaces públicas, calendarios de reservas, integración de Webpay, resguardo de flujos de compra y soporte TI.</p>
+      <p>Mi objetivo no es simplemente desarrollar una página, sino encontrar una solución que realmente sea útil para el negocio.</p>
+      <div class="about-highlights">
+        {% for item in about_highlights %}
+        <article class="about-highlight-item">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <a class="button button-secondary" href="https://josecalleja.dev">
+        Ver mi experiencia
+        <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section
+  id="contacto"
+  class="services-section contact-section"
+  data-nav-section="contacto"
+  data-contact-email="{{ contact_email }}"
+  data-default-subject="{{ default_contact_subject }}"
+  data-default-body="{{ default_contact_body }}"
+>
+  <div class="services-shell contact-layout">
+    <div class="contact-copy service-reveal">
+      <h2>Conversemos sobre lo que necesita tu negocio.</h2>
+      {% if contact_form_enabled %}
+        <p>Cuéntame qué tipo de negocio tienes y qué servicios o productos quieres mostrar. Puedes escribirme directo por correo o usar el formulario.</p>
+      {% else %}
+        <p>Cuéntame qué tipo de negocio tienes y qué servicios o productos quieres mostrar. Escríbeme directo por correo y revisamos la mejor opción para tu negocio.</p>
+      {% endif %}
+
+      <div class="quote-summary-card" hidden data-contact-summary aria-live="polite">
+        <div class="quote-summary-head">
+          <strong>Tu resumen seleccionado</strong>
+          <button type="button" class="quote-clear-btn" data-clear-quote>Limpiar</button>
+        </div>
+        <ul class="quote-summary-list" data-contact-summary-list></ul>
+      </div>
+
+      <div class="contact-primary-actions">
+        <a class="button button-primary button-large" href="{{ contact_mailto_url }}" data-dynamic-mailto>
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg>
+          Cotizar por correo
+        </a>
+      </div>
+
+      <div class="email-copy-box">
+        <a class="contact-email" href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+        <button type="button" class="copy-email-btn" data-copy-email="{{ contact_email }}">
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5A2 2 0 0 0 11 3.5H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"/></svg>
+          <span data-copy-label>Copiar correo</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="contact-form-card service-reveal">
+      {% if contact_form_enabled %}
+      <p class="form-prefill-notice" hidden data-form-prefill-notice aria-live="polite">
+        Cargué tu selección en el formulario. Puedes editar el texto antes de enviarlo.
+      </p>
+      <form action="{% url 'services_contact' %}" method="post" data-contact-form>
+        {% csrf_token %}
+        <div class="form-grid">
+          <div class="form-group"><label for="{{ contact_form.name.id_for_label }}">{{ contact_form.name.label }}</label>{{ contact_form.name }}<p class="field-error" data-error-for="name"></p></div>
+          <div class="form-group"><label for="{{ contact_form.business.id_for_label }}">{{ contact_form.business.label }}</label>{{ contact_form.business }}<p class="field-error" data-error-for="business"></p></div>
+          <div class="form-group"><label for="{{ contact_form.email.id_for_label }}">{{ contact_form.email.label }}</label>{{ contact_form.email }}<p class="field-error" data-error-for="email"></p></div>
+          <div class="form-group"><label for="{{ contact_form.service.id_for_label }}">{{ contact_form.service.label }}</label>{{ contact_form.service }}<p class="field-error" data-error-for="service"></p></div>
+          <div class="form-group form-group-full"><label for="{{ contact_form.idea.id_for_label }}">{{ contact_form.idea.label }}</label>{{ contact_form.idea }}<p class="field-error" data-error-for="idea"></p></div>
+        </div>
+        <button class="button button-primary form-submit" type="submit" data-submit>
+          Enviar solicitud
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11.25 5.75 4.25 4.25-4.25 4.25"/></svg>
+        </button>
+        <p class="form-feedback" role="status" aria-live="polite" hidden data-form-feedback></p>
+      </form>
+      {% else %}
+      <div class="contact-form-unavailable">
+        <h3>Escríbeme directo por correo</h3>
+        <p>Cuéntame brevemente qué hace tu negocio y qué servicios o productos quieres mostrar para revisar la mejor opción.</p>
+        <a class="button button-primary" href="{{ contact_mailto_url }}" data-dynamic-mailto>
+          Enviar correo
+          <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6"/><path d="M7 6h7v7"/></svg>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="services-shell final-cta-inner service-reveal">
+    <div>
+      <h2>¿Quieres tu web lista para recibir consultas?</h2>
+      <p>Escríbeme por correo contándome qué hace tu negocio y qué servicios o productos quieres mostrar. Revisamos juntos la mejor opción.</p>
+    </div>
+    <a class="button button-light button-large" href="{{ contact_mailto_url }}" data-dynamic-mailto>
+      <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.75" y="4.5" width="14.5" height="11" rx="2"/><path d="m3.5 5.5 6.5 5 6.5-5"/></svg>
+      Cotizar por correo
+    </a>
+  </div>
+</section>
+
+<aside class="quote-dock" hidden data-quote-dock aria-label="Resumen de opciones seleccionadas">
+  <div class="quote-dock-inner">
+    <div class="quote-dock-copy">
+      <span class="quote-dock-label">Resumen para cotizar</span>
+      <p data-quote-dock-text></p>
+    </div>
+    <div class="quote-dock-actions">
+      <button type="button" class="button button-primary quote-dock-apply" data-apply-quote>
+        Llevar a mi consulta
+        <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11"/><path d="m11.25 5.75 4.25 4.25-4.25 4.25"/></svg>
+      </button>
+      <button type="button" class="quote-dock-dismiss" data-dismiss-dock aria-label="Ocultar barra de resumen">
+        <svg class="ui-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+{{ preview_presets|json_script:"preview-presets-data" }}
+{% endblock %}

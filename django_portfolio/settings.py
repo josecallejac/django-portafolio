@@ -84,10 +84,12 @@ INSTALLED_APPS = [
     'whitenoise.runserver_nostatic',
     'blog.apps.BlogConfig',
     'portfolio',
+    'services.apps.ServicesConfig',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'services.middleware.ServicesSubdomainMiddleware',
     'django.middleware.gzip.GZipMiddleware',
     "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -228,15 +230,44 @@ CACHES = {
     }
 }
 
+# La landing comercial comparte el despliegue Django, pero usa un URLconf propio
+# cuando el navegador llega por este host. En local, `servicios.localhost` permite
+# probarla sin modificar el archivo hosts del sistema.
+SERVICES_HOST = os.getenv("SERVICES_HOST", "servicios.josecalleja.dev").strip().lower()
+SERVICES_SITE_URL = os.getenv(
+    "SERVICES_SITE_URL", f"https://{SERVICES_HOST}"
+).rstrip("/")
+SERVICES_HOSTS = [
+    host.strip().lower().rstrip(".")
+    for host in _env_list("SERVICES_HOSTS", [SERVICES_HOST, "servicios.localhost"])
+]
+if SERVICES_HOST not in SERVICES_HOSTS:
+    SERVICES_HOSTS.append(SERVICES_HOST)
+
 ALLOWED_HOSTS = _env_list(
     "DJANGO_ALLOWED_HOSTS",
-    ["localhost", "127.0.0.1", "josecalleja.dev", "www.josecalleja.dev"],
+    [
+        "localhost",
+        "127.0.0.1",
+        "josecalleja.dev",
+        "www.josecalleja.dev",
+        SERVICES_HOST,
+        "servicios.localhost",
+    ],
 )
 
 CSRF_TRUSTED_ORIGINS = _env_list(
     "DJANGO_CSRF_TRUSTED_ORIGINS",
-    ["https://josecalleja.dev", "https://www.josecalleja.dev"],
+    [
+        "https://josecalleja.dev",
+        "https://www.josecalleja.dev",
+        f"https://{SERVICES_HOST}",
+    ],
 )
+if SERVICES_HOST not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(SERVICES_HOST)
+if SERVICES_SITE_URL not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append(SERVICES_SITE_URL)
 
 # Cloudflare Tunnel terminates TLS before forwarding traffic to the container.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -272,3 +303,14 @@ if EMAIL_USE_TLS and EMAIL_USE_SSL:
     raise ImproperlyConfigured("EMAIL_USE_TLS and EMAIL_USE_SSL cannot both be enabled")
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "contacto@josecalleja.dev")
 CONTACT_EMAIL = os.getenv("CONTACT_EMAIL", "contacto@josecalleja.dev")
+
+# Configuración de la landing comercial. No se publica ningún enlace de demo ni
+# script analítico hasta que se defina explícitamente mediante variables de entorno.
+SERVICE_CONTACT_FORM_ENABLED = _env_truthy(
+    os.getenv("SERVICE_CONTACT_FORM_ENABLED", "0" if _is_production else "1")
+)
+SERVICE_CONTACT_EMAIL = os.getenv("SERVICE_CONTACT_EMAIL", CONTACT_EMAIL)
+SERVICES_DIGITALSTORE_DEMO_URL = os.getenv("SERVICES_DIGITALSTORE_DEMO_URL", "")
+SERVICES_GOOGLE_ANALYTICS_ID = os.getenv("SERVICES_GOOGLE_ANALYTICS_ID", "")
+SERVICES_META_PIXEL_ID = os.getenv("SERVICES_META_PIXEL_ID", "")
+SERVICES_OG_IMAGE = os.getenv("SERVICES_OG_IMAGE", "")

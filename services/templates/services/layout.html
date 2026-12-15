@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>{% block title %}José Calleja | Web para Negocios en Chile · Sistemas y Automatización{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Una web para que tus clientes vean tus servicios y te escriban por WhatsApp. Puesta en marcha, mantención mensual opcional y soluciones a medida en Chile.{% endblock %}">
+  <link rel="canonical" href="{{ services_site_url }}/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="José Calleja">
+  <meta property="og:title" content="José Calleja | Web para Negocios en Chile">
+  <meta property="og:description" content="Una web para que tus clientes vean tus servicios y te escriban por WhatsApp. Puesta en marcha y mantención mensual opcional.">
+  <meta property="og:url" content="{{ services_site_url }}/">
+  {% if services_og_image %}<meta property="og:image" content="{{ services_og_image }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="José Calleja | Web para Negocios en Chile">
+  <meta name="twitter:description" content="Una web para que tus clientes vean tus servicios y te escriban por WhatsApp. Puesta en marcha y mantención mensual opcional.">
+  {% if services_og_image %}<meta name="twitter:image" content="{{ services_og_image }}">{% endif %}
+
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{% static 'portfolio/favicon.svg' %}?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'services/services.css' %}?v=3">
+
+  {% if google_analytics_id %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ google_analytics_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ google_analytics_id }}');
+  </script>
+  {% endif %}
+  {% if meta_pixel_id %}
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+    (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{ meta_pixel_id }}');
+    fbq('track', 'PageView');
+  </script>
+  {% endif %}
+
+  <noscript><style>.service-reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body class="services-site">
+  <a class="skip-link" href="#services-main">Saltar al contenido</a>
+  {% include 'services/partials/navbar.html' %}
+
+  <main id="services-main">
+    {% if messages %}
+      <div class="flash-messages" aria-live="polite">
+        {% for message in messages %}
+          <p class="flash-message flash-{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'services/partials/footer.html' %}
+  <script src="{% static 'services/services.js' %}?v=3" defer></script>
+</body>
+</html>
